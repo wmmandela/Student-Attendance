@@ -113,6 +113,41 @@ app.delete('/api/students/:id', async (req, res) => {
   }
 });
 
+// GET /api/attendance - Fetch attendance records for a specific date
+app.get('/api/attendance', async (req, res) => {
+  try {
+    const date = req.query.date || new Date().toISOString().split('T')[0];
+    const records = await db.getAttendanceByDate(date);
+    res.json({ success: true, date: date, data: records });
+  } catch (error) {
+    console.error('Error fetching attendance:', error);
+    res.status(500).json({ success: false, error: 'Internal server error while fetching attendance.' });
+  }
+});
+
+// POST /api/attendance - Save attendance records
+app.post('/api/attendance', async (req, res) => {
+  try {
+    const { date, records } = req.body;
+    if (!date) {
+      return res.status(400).json({ success: false, error: 'Attendance date is required.' });
+    }
+    if (!Array.isArray(records) || records.length === 0) {
+      return res.status(400).json({ success: false, error: 'No attendance records provided.' });
+    }
+
+    const saved = await db.saveAttendance(date, records);
+    res.json({
+      success: true,
+      message: `Successfully saved ${records.length} attendance records for ${date}.`,
+      data: saved
+    });
+  } catch (error) {
+    console.error('Error saving attendance:', error);
+    res.status(500).json({ success: false, error: 'Internal server error while saving attendance.' });
+  }
+});
+
 // GET /api/stats - Dashboard summary
 app.get('/api/stats', async (req, res) => {
   try {

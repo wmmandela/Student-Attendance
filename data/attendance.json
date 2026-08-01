@@ -1,0 +1,34 @@
+{
+  "2026-08-01": [
+    {
+      "studentId": "std_101",
+      "department": "Computer Science",
+      "status": "Present",
+      "updatedAt": "2026-08-01T22:42:07.113Z"
+    },
+    {
+      "studentId": "std_105",
+      "department": "Computer Science",
+      "status": "Absent",
+      "updatedAt": "2026-08-01T22:42:07.113Z"
+    },
+    {
+      "studentId": "std_106",
+      "department": "Computer Science",
+      "status": "Late",
+      "updatedAt": "2026-08-01T22:42:07.113Z"
+    },
+    {
+      "studentId": "std_107",
+      "department": "Computer Science",
+      "status": "Excused",
+      "updatedAt": "2026-08-01T22:42:07.113Z"
+    },
+    {
+      "studentId": "std_1785624345845_455",
+      "department": "Business Administration",
+      "status": "Absent",
+      "updatedAt": "2026-08-01T22:50:18.232Z"
+    }
+  ]
+}
