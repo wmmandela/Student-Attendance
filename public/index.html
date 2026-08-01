@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Student Attendance System - Register Students Module.">
-  <title>Student Registration | Student Attendance System</title>
+  <meta name="description" content="Student Attendance System - Register Students & Mark Attendance Modules.">
+  <title>Student Attendance System</title>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,12 +33,10 @@
         <button class="nav-btn active" id="tab-register" type="button">
           <i class="ri-user-add-line"></i>
           <span>Register Students</span>
-          <span class="badge active-badge">Active</span>
         </button>
-        <button class="nav-btn disabled" type="button" title="Module under development" disabled>
+        <button class="nav-btn" id="tab-attendance" type="button">
           <i class="ri-checkbox-circle-line"></i>
           <span>Mark Attendance</span>
-          <span class="badge lock-badge"><i class="ri-lock-line"></i> Soon</span>
         </button>
         <button class="nav-btn disabled" type="button" title="Module under development" disabled>
           <i class="ri-bar-chart-box-line"></i>
@@ -61,201 +59,275 @@
 
   <!-- Main Content Layout -->
   <main class="main-wrapper">
-    <!-- Hero Banner -->
-    <section class="hero-banner">
-      <div class="hero-content">
-        <h2>Student Registration Portal</h2>
-        <p>Enroll new students into the attendance database to generate attendance records and track academic participation.</p>
-      </div>
-      <div class="stats-pills">
-        <div class="stat-card">
-          <div class="stat-icon indigo">
-            <i class="ri-user-follow-line"></i>
+    
+    <!-- VIEW 1: REGISTER STUDENTS -->
+    <div id="view-register" class="view-section">
+      <!-- Hero Banner -->
+      <section class="hero-banner">
+        <div class="hero-content">
+          <h2>Student Registration Portal</h2>
+          <p>Enroll new students into the attendance database to generate attendance records and track academic participation.</p>
+        </div>
+        <div class="stats-pills">
+          <div class="stat-card">
+            <div class="stat-icon indigo">
+              <i class="ri-user-follow-line"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-total-students">0</span>
+              <span class="stat-label">Registered Students</span>
+            </div>
           </div>
-          <div class="stat-info">
-            <span class="stat-value" id="stat-total-students">0</span>
-            <span class="stat-label">Registered Students</span>
+          <div class="stat-card">
+            <div class="stat-icon emerald">
+              <i class="ri-building-line"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-total-depts">0</span>
+              <span class="stat-label">Departments</span>
+            </div>
           </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-icon emerald">
-            <i class="ri-building-line"></i>
-          </div>
-          <div class="stat-info">
-            <span class="stat-value" id="stat-total-depts">0</span>
-            <span class="stat-label">Departments</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Two-column grid -->
-    <div class="dashboard-grid">
-      <!-- Left Column: Registration Form -->
-      <section class="card form-card">
-        <div class="card-header">
-          <div class="card-title">
-            <i class="ri-user-add-fill icon-gradient"></i>
-            <h3>Register New Student</h3>
-          </div>
-          <p class="card-description">Complete student details below. Fields marked with * are required.</p>
-        </div>
-
-        <form id="registration-form" novalidate>
-          <!-- Avatar Preview Row -->
-          <div class="form-group avatar-selector-group">
-            <div class="avatar-preview-wrapper">
-              <div class="avatar-current">
-                <img id="avatar-preview-img" src="" alt="Student Avatar">
-              </div>
-            </div>
-          </div>
-
-          <!-- Form Fields Grid -->
-          <div class="form-row split-2">
-            <!-- Full Name -->
-            <div class="form-group">
-              <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
-              <div class="input-has-icon">
-                <i class="ri-user-3-line input-icon"></i>
-                <input type="text" id="fullName" name="fullName" class="form-control" placeholder="e.g. Wanjiku Kamau" required>
-              </div>
-              <div class="error-feedback" id="error-fullName"></div>
-            </div>
-
-            <!-- Student ID / Roll Number -->
-            <div class="form-group">
-              <label for="studentCode" class="form-label">Student ID <span class="required">*</span></label>
-              <div class="input-has-icon">
-                <i class="ri-id-card-line input-icon"></i>
-                <input type="text" id="studentCode" name="studentCode" class="form-control" placeholder="e.g. STU-2026-001" required>
-              </div>
-              <div class="error-feedback" id="error-studentCode"></div>
-            </div>
-          </div>
-
-          <div class="form-row split-2">
-            <!-- Email Address -->
-            <div class="form-group">
-              <label for="email" class="form-label">Email Address <span class="required">*</span></label>
-              <div class="input-has-icon">
-                <i class="ri-mail-line input-icon"></i>
-                <input type="email" id="email" name="email" class="form-control" placeholder="e.g. wanjiku.kamau@usiu.ac.ke" required>
-              </div>
-              <div class="error-feedback" id="error-email"></div>
-            </div>
-
-            <!-- Department -->
-            <div class="form-group">
-              <label for="department" class="form-label">Department <span class="required">*</span></label>
-              <div class="input-has-icon">
-                <i class="ri-bookmark-3-line input-icon"></i>
-                <select id="department" name="department" class="form-control select-control" required>
-                  <option value="" disabled selected>Select Department</option>
-                  <option value="Computer Science">Computer Science</option>
-                  <option value="Software Engineering">Software Engineering</option>
-                  <option value="Data Science">Data Science</option>
-                  <option value="Information Technology">Information Technology</option>
-                  <option value="International Relations">International Relations</option>
-                  <option value="Business Administration">Business Administration</option>
-                  <option value="Journalism & Media">Journalism & Media</option>
-                </select>
-              </div>
-              <div class="error-feedback" id="error-department"></div>
-            </div>
-          </div>
-
-          <div class="form-row split-3">
-            <!-- Academic Level -->
-            <div class="form-group">
-              <label for="grade" class="form-label">Academic Level <span class="required">*</span></label>
-              <div class="input-has-icon">
-                <i class="ri-calendar-event-line input-icon"></i>
-                <select id="grade" name="grade" class="form-control select-control" required>
-                  <option value="" disabled selected>Select Level</option>
-                  <option value="Year 1 (Freshman)">Year 1 (Freshman)</option>
-                  <option value="Year 2 (Sophomore)">Year 2 (Sophomore)</option>
-                  <option value="Year 3 (Junior)">Year 3 (Junior)</option>
-                  <option value="Year 4 (Senior)">Year 4 (Senior)</option>
-                  <option value="Postgraduate">Postgraduate</option>
-                </select>
-              </div>
-              <div class="error-feedback" id="error-grade"></div>
-            </div>
-
-            <!-- Gender -->
-            <div class="form-group">
-              <label for="gender" class="form-label">Gender</label>
-              <div class="input-has-icon">
-                <i class="ri-gender-less-line input-icon"></i>
-                <select id="gender" name="gender" class="form-control select-control">
-                  <option value="Female">Female</option>
-                  <option value="Male">Male</option>
-                  <option value="Non-Binary">Non-Binary</option>
-                  <option value="Prefer not to say">Prefer not to say</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Phone Number -->
-            <div class="form-group">
-              <label for="phone" class="form-label">Phone Number</label>
-              <div class="input-has-icon">
-                <i class="ri-phone-line input-icon"></i>
-                <input type="tel" id="phone" name="phone" class="form-control" placeholder="+254 700 000 000">
-              </div>
-            </div>
-          </div>
-
-          <!-- Date of Birth -->
-          <div class="form-group">
-            <label for="dateOfBirth" class="form-label">Date of Birth</label>
-            <div class="input-has-icon">
-              <i class="ri-cake-2-line input-icon"></i>
-              <input type="date" id="dateOfBirth" name="dateOfBirth" class="form-control">
-            </div>
-          </div>
-
-          <!-- Submit Buttons -->
-          <div class="form-actions">
-            <button type="button" class="btn btn-secondary" id="btn-reset-form">
-              <i class="ri-refresh-line"></i> Clear Fields
-            </button>
-            <button type="submit" class="btn btn-primary" id="btn-submit">
-              <i class="ri-user-add-line" id="submit-icon"></i>
-              <span id="submit-text">Register Student</span>
-            </button>
-          </div>
-        </form>
       </section>
 
-      <!-- Right Column: Registered Students Live List -->
-      <section class="card list-card">
-        <div class="card-header list-header-flex">
-          <div>
+      <!-- Two-column grid -->
+      <div class="dashboard-grid">
+        <!-- Left Column: Registration Form -->
+        <section class="card form-card">
+          <div class="card-header">
             <div class="card-title">
-              <i class="ri-team-fill icon-gradient"></i>
-              <h3>Registered Students</h3>
-              <span class="count-pill" id="student-count-badge">0 Students</span>
+              <i class="ri-user-add-fill icon-gradient"></i>
+              <h3>Register New Student</h3>
             </div>
-            <p class="card-description">Live roster of enrolled students in database.</p>
+            <p class="card-description">Complete student details below. Fields marked with * are required.</p>
           </div>
-          <!-- Quick Filter Input -->
-          <div class="list-search-box">
-            <i class="ri-search-line search-icon"></i>
-            <input type="text" id="filter-search" placeholder="Filter list..." class="search-input">
+
+          <form id="registration-form" novalidate>
+            <!-- Avatar Preview Row -->
+            <div class="form-group avatar-selector-group">
+              <div class="avatar-preview-wrapper">
+                <div class="avatar-current">
+                  <img id="avatar-preview-img" src="" alt="Student Avatar">
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Fields Grid -->
+            <div class="form-row split-2">
+              <!-- Full Name -->
+              <div class="form-group">
+                <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
+                <div class="input-has-icon">
+                  <i class="ri-user-3-line input-icon"></i>
+                  <input type="text" id="fullName" name="fullName" class="form-control" placeholder="e.g. Wanjiku Kamau" required>
+                </div>
+                <div class="error-feedback" id="error-fullName"></div>
+              </div>
+
+              <!-- Student ID / Roll Number -->
+              <div class="form-group">
+                <label for="studentCode" class="form-label">Student ID <span class="required">*</span></label>
+                <div class="input-has-icon">
+                  <i class="ri-id-card-line input-icon"></i>
+                  <input type="text" id="studentCode" name="studentCode" class="form-control" placeholder="e.g. STU-2026-001" required>
+                </div>
+                <div class="error-feedback" id="error-studentCode"></div>
+              </div>
+            </div>
+
+            <div class="form-row split-2">
+              <!-- Email Address -->
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                <div class="input-has-icon">
+                  <i class="ri-mail-line input-icon"></i>
+                  <input type="email" id="email" name="email" class="form-control" placeholder="e.g. wanjiku.kamau@usiu.ac.ke" required>
+                </div>
+                <div class="error-feedback" id="error-email"></div>
+              </div>
+
+              <!-- Department -->
+              <div class="form-group">
+                <label for="department" class="form-label">Department <span class="required">*</span></label>
+                <div class="input-has-icon">
+                  <i class="ri-bookmark-3-line input-icon"></i>
+                  <select id="department" name="department" class="form-control select-control" required>
+                    <option value="" disabled selected>Select Department</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Software Engineering">Software Engineering</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="International Relations">International Relations</option>
+                    <option value="Business Administration">Business Administration</option>
+                    <option value="Journalism & Media">Journalism & Media</option>
+                  </select>
+                </div>
+                <div class="error-feedback" id="error-department"></div>
+              </div>
+            </div>
+
+            <div class="form-row split-3">
+              <!-- Academic Level -->
+              <div class="form-group">
+                <label for="grade" class="form-label">Academic Level <span class="required">*</span></label>
+                <div class="input-has-icon">
+                  <i class="ri-calendar-event-line input-icon"></i>
+                  <select id="grade" name="grade" class="form-control select-control" required>
+                    <option value="" disabled selected>Select Level</option>
+                    <option value="Year 1 (Freshman)">Year 1 (Freshman)</option>
+                    <option value="Year 2 (Sophomore)">Year 2 (Sophomore)</option>
+                    <option value="Year 3 (Junior)">Year 3 (Junior)</option>
+                    <option value="Year 4 (Senior)">Year 4 (Senior)</option>
+                    <option value="Postgraduate">Postgraduate</option>
+                  </select>
+                </div>
+                <div class="error-feedback" id="error-grade"></div>
+              </div>
+
+              <!-- Gender -->
+              <div class="form-group">
+                <label for="gender" class="form-label">Gender</label>
+                <div class="input-has-icon">
+                  <i class="ri-gender-less-line input-icon"></i>
+                  <select id="gender" name="gender" class="form-control select-control">
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Non-Binary">Non-Binary</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Phone Number -->
+              <div class="form-group">
+                <label for="phone" class="form-label">Phone Number</label>
+                <div class="input-has-icon">
+                  <i class="ri-phone-line input-icon"></i>
+                  <input type="tel" id="phone" name="phone" class="form-control" placeholder="+254 700 000 000">
+                </div>
+              </div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-group">
+              <label for="dateOfBirth" class="form-label">Date of Birth</label>
+              <div class="input-has-icon">
+                <i class="ri-cake-2-line input-icon"></i>
+                <input type="date" id="dateOfBirth" name="dateOfBirth" class="form-control">
+              </div>
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="btn-reset-form">
+                <i class="ri-refresh-line"></i> Clear Fields
+              </button>
+              <button type="submit" class="btn btn-primary" id="btn-submit">
+                <i class="ri-user-add-line" id="submit-icon"></i>
+                <span id="submit-text">Register Student</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right Column: Registered Students Live List -->
+        <section class="card list-card">
+          <div class="card-header list-header-flex">
+            <div>
+              <div class="card-title">
+                <i class="ri-team-fill icon-gradient"></i>
+                <h3>Registered Students</h3>
+                <span class="count-pill" id="student-count-badge">0 Students</span>
+              </div>
+              <p class="card-description">Live roster of enrolled students in database.</p>
+            </div>
+            <!-- Quick Filter Input -->
+            <div class="list-search-box">
+              <i class="ri-search-line search-icon"></i>
+              <input type="text" id="filter-search" placeholder="Filter list..." class="search-input">
+            </div>
           </div>
+
+          <!-- Student Cards Container -->
+          <div class="students-list-wrapper" id="students-container">
+            <div class="loading-state">
+              <div class="spinner"></div>
+              <p>Loading registered students...</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VIEW 2: MARK ATTENDANCE -->
+    <div id="view-attendance" class="view-section hidden">
+      <!-- Attendance Header Toolbar -->
+      <section class="attendance-toolbar-card">
+        <div class="toolbar-left">
+          <h2>Mark Student Attendance</h2>
+          <p>Attendance rosters separated by Academic Year & Department.</p>
         </div>
 
-        <!-- Student Cards Container -->
-        <div class="students-list-wrapper" id="students-container">
-          <div class="loading-state">
-            <div class="spinner"></div>
-            <p>Loading registered students...</p>
+        <div class="toolbar-right">
+          <!-- Date Picker -->
+          <div class="date-picker-group">
+            <label for="attendance-date" class="form-label" style="margin-bottom:0; margin-right: 8px;">Date:</label>
+            <div class="input-has-icon">
+              <i class="ri-calendar-check-line input-icon"></i>
+              <input type="date" id="attendance-date" class="form-control" style="width: 170px; padding-left: 2.3rem;">
+            </div>
           </div>
+
+          <!-- Quick Actions -->
+          <button type="button" class="btn btn-secondary" id="btn-mark-all-present-global">
+            <i class="ri-checkbox-circle-line"></i> Mark All Present
+          </button>
         </div>
       </section>
+
+      <!-- Academic Year Filter Pills Bar (Ensures students in different years are separated) -->
+      <div class="level-filter-bar">
+        <span class="filter-label"><i class="ri-filter-3-line"></i> Academic Level:</span>
+        <div class="level-filter-pills" id="level-filter-container">
+          <button type="button" class="level-btn active" data-level="ALL">All Levels</button>
+          <button type="button" class="level-btn" data-level="Year 1 (Freshman)">Year 1 (Freshman)</button>
+          <button type="button" class="level-btn" data-level="Year 2 (Sophomore)">Year 2 (Sophomore)</button>
+          <button type="button" class="level-btn" data-level="Year 3 (Junior)">Year 3 (Junior)</button>
+          <button type="button" class="level-btn" data-level="Year 4 (Senior)">Year 4 (Senior)</button>
+          <button type="button" class="level-btn" data-level="Postgraduate">Postgraduate</button>
+        </div>
+      </div>
+
+      <!-- Live Attendance Summary Stats -->
+      <div class="attendance-stats-grid">
+        <div class="stat-pill present">
+          <span class="stat-dot green"></span>
+          <span class="label">Present:</span>
+          <strong id="count-present">0</strong>
+        </div>
+        <div class="stat-pill absent">
+          <span class="stat-dot red"></span>
+          <span class="label">Absent:</span>
+          <strong id="count-absent">0</strong>
+        </div>
+        <div class="stat-pill late">
+          <span class="stat-dot amber"></span>
+          <span class="label">Late:</span>
+          <strong id="count-late">0</strong>
+        </div>
+        <div class="stat-pill excused">
+          <span class="stat-dot purple"></span>
+          <span class="label">Excused:</span>
+          <strong id="count-excused">0</strong>
+        </div>
+      </div>
+
+      <!-- Class Roster Tables Container Grid (Separated by Dept & Year Level) -->
+      <div class="dept-tables-grid" id="dept-tables-container">
+        <!-- Dynamically rendered per department + academic level combo -->
+      </div>
     </div>
+
   </main>
 
   <!-- Toast Notification Container -->
@@ -266,7 +338,8 @@
     <div class="footer-container">
       <p>© 2026 Student Attendance System • Modern Light Interface</p>
       <div class="footer-tags">
-        <span class="tag"><i class="ri-check-line"></i> Express REST Backend</span>
+        <span class="tag"><i class="ri-check-line"></i> Separated Academic Year Rosters</span>
+        <span class="tag"><i class="ri-check-line"></i> 5 Students / Page Pagination</span>
       </div>
     </div>
   </footer>

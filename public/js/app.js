@@ -1,8 +1,17 @@
 // Student Attendance System - Frontend App Logic
 
 let allStudents = [];
+let attendanceState = {}; // { studentId: 'Present' | 'Absent' | 'Late' | 'Excused' }
+let deptPagination = {}; // { [groupKey]: currentPageNumber (1-indexed) }
+let activeLevelFilter = 'ALL'; // 'ALL' or specific level string
+const PAGE_SIZE = 5;
 
 // DOM Elements
+const tabRegister = document.getElementById('tab-register');
+const tabAttendance = document.getElementById('tab-attendance');
+const viewRegister = document.getElementById('view-register');
+const viewAttendance = document.getElementById('view-attendance');
+
 const form = document.getElementById('registration-form');
 const btnReset = document.getElementById('btn-reset-form');
 const btnSubmit = document.getElementById('btn-submit');
@@ -16,14 +25,64 @@ const statTotalDepts = document.getElementById('stat-total-depts');
 const avatarPreviewImg = document.getElementById('avatar-preview-img');
 const fullNameInput = document.getElementById('fullName');
 
+const attendanceDateInput = document.getElementById('attendance-date');
+const deptTablesContainer = document.getElementById('dept-tables-container');
+const btnMarkAllPresentGlobal = document.getElementById('btn-mark-all-present-global');
+const levelFilterContainer = document.getElementById('level-filter-container');
+
 // Initialize App
 document.addEventListener('DOMContentLoaded', () => {
+  initDatePicker();
+  setupNavigationTabs();
+  setupLevelFilterPills();
   updateAvatarPreview();
   fetchStudents();
   fetchStats();
   setupFormEventListeners();
   setupFilterEventListener();
 });
+
+// Setup Navigation Tabs
+function setupNavigationTabs() {
+  tabRegister.addEventListener('click', () => {
+    tabRegister.classList.add('active');
+    tabAttendance.classList.remove('active');
+    viewRegister.classList.remove('hidden');
+    viewAttendance.classList.add('hidden');
+  });
+
+  tabAttendance.addEventListener('click', () => {
+    tabAttendance.classList.add('active');
+    tabRegister.classList.remove('active');
+    viewAttendance.classList.remove('hidden');
+    viewRegister.classList.add('hidden');
+    loadAttendanceView();
+  });
+}
+
+// Setup Academic Level Filter Buttons
+function setupLevelFilterPills() {
+  if (!levelFilterContainer) return;
+  const buttons = levelFilterContainer.querySelectorAll('.level-btn');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeLevelFilter = btn.getAttribute('data-level');
+      renderDepartmentTables();
+      updateAttendanceStatsSummary();
+    });
+  });
+}
+
+// Date Picker Init
+function initDatePicker() {
+  const today = new Date().toISOString().split('T')[0];
+  attendanceDateInput.value = today;
+  attendanceDateInput.addEventListener('change', () => {
+    loadAttendanceView();
+  });
+}
 
 // Generate dynamic Initials SVG Data URI
 function generateInitialsAvatar(name) {
@@ -38,7 +97,6 @@ function generateInitialsAvatar(name) {
     initials = 'ST';
   }
 
-  // Hash color calculation
   let hash = 0;
   for (let i = 0; i < cleanName.length; i++) {
     hash = cleanName.charCodeAt(i) + ((hash << 5) - hash);
@@ -106,7 +164,7 @@ async function fetchStats() {
   }
 }
 
-// Render Students List Cards
+// Render Registered Students List Cards
 function renderStudentsList(students) {
   if (!students || students.length === 0) {
     studentsContainer.innerHTML = `
@@ -174,7 +232,6 @@ function setupFilterEventListener() {
 
 // Form Event Listeners & Validation
 function setupFormEventListeners() {
-  // Live initials avatar update when Full Name changes
   fullNameInput.addEventListener('input', () => {
     updateAvatarPreview();
     clearFieldError('fullName');
@@ -187,7 +244,6 @@ function setupFormEventListeners() {
     input.addEventListener('change', () => clearFieldError(fieldId));
   });
 
-  // Reset button
   btnReset.addEventListener('click', () => {
     form.reset();
     fields.concat(['fullName']).forEach(f => clearFieldError(f));
@@ -195,7 +251,6 @@ function setupFormEventListeners() {
     showToast('Form fields cleared.', 'info');
   });
 
-  // Submit Handler
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!validateForm()) {
@@ -248,7 +303,6 @@ function setupFormEventListeners() {
   });
 }
 
-// Client Validation Logic
 function validateForm() {
   let isValid = true;
 
@@ -260,7 +314,7 @@ function validateForm() {
 
   const studentCode = document.getElementById('studentCode').value.trim();
   if (!studentCode) {
-    setFieldError('studentCode', 'Student ID / Roll No is required.');
+    setFieldError('studentCode', 'Student ID is required.');
     isValid = false;
   }
 
@@ -282,7 +336,7 @@ function validateForm() {
 
   const grade = document.getElementById('grade').value;
   if (!grade) {
-    setFieldError('grade', 'Please select an academic year.');
+    setFieldError('grade', 'Please select an academic level.');
     isValid = false;
   }
 
@@ -322,6 +376,296 @@ window.deleteStudentHandler = async function(id, name) {
   } catch (error) {
     console.error('Delete error:', error);
     showToast('Network error while deleting student record.', 'error');
+  }
+};
+
+// ==========================================================================
+// MARK ATTENDANCE LOGIC (SEPARATED BY ACADEMIC YEAR LEVEL & DEPT)
+// ==========================================================================
+
+async function loadAttendanceView() {
+  const date = attendanceDateInput.value;
+  deptTablesContainer.innerHTML = `
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading attendance data for ${date}...</p>
+    </div>
+  `;
+
+  try {
+    const stdRes = await fetch('/api/students');
+    const stdData = await stdRes.json();
+    allStudents = stdData.success ? stdData.data : [];
+
+    const attRes = await fetch(`/api/attendance?date=${date}`);
+    const attData = await attRes.json();
+    const existingRecords = attData.success ? attData.data : [];
+
+    attendanceState = {};
+    existingRecords.forEach(r => {
+      attendanceState[r.studentId] = r.status;
+    });
+
+    allStudents.forEach(s => {
+      if (!attendanceState[s.id]) {
+        attendanceState[s.id] = 'Present';
+      }
+    });
+
+    renderDepartmentTables();
+    updateAttendanceStatsSummary();
+
+  } catch (error) {
+    console.error('Error loading attendance view:', error);
+    deptTablesContainer.innerHTML = `
+      <div class="empty-state">
+        <i class="ri-error-warning-line"></i>
+        <p>Failed to load attendance records.</p>
+      </div>
+    `;
+  }
+}
+
+// Render class roster tables strictly separated by [Department] + [Academic Level]
+function renderDepartmentTables() {
+  if (!allStudents || allStudents.length === 0) {
+    deptTablesContainer.innerHTML = `
+      <div class="empty-state">
+        <i class="ri-team-line"></i>
+        <p>No registered students available to mark attendance.</p>
+      </div>
+    `;
+    return;
+  }
+
+  // 1. Filter by active Academic Level selection
+  let filtered = allStudents;
+  if (activeLevelFilter !== 'ALL') {
+    filtered = allStudents.filter(s => s.grade === activeLevelFilter);
+  }
+
+  if (filtered.length === 0) {
+    deptTablesContainer.innerHTML = `
+      <div class="empty-state" style="grid-column: 1 / -1;">
+        <i class="ri-filter-off-line"></i>
+        <p>No students found for level: <strong>${escapeHtml(activeLevelFilter)}</strong>.</p>
+      </div>
+    `;
+    return;
+  }
+
+  // 2. Group strictly by Department AND Academic Level so students in different years are NEVER mixed
+  const groups = {};
+  filtered.forEach(student => {
+    const dept = student.department || 'General';
+    const level = student.grade || 'Year 1';
+    const key = `${dept} || ${level}`;
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(student);
+  });
+
+  deptTablesContainer.innerHTML = '';
+
+  // Render a compact class roster card for each Department + Level combo
+  Object.keys(groups).forEach(key => {
+    const [deptName, levelName] = key.split(' || ');
+    const groupStudents = groups[key];
+
+    if (!deptPagination[key]) {
+      deptPagination[key] = 1;
+    }
+
+    const totalPages = Math.ceil(groupStudents.length / PAGE_SIZE);
+    let currentPage = deptPagination[key];
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+    deptPagination[key] = currentPage;
+
+    const startIndex = (currentPage - 1) * PAGE_SIZE;
+    const paginatedStudents = groupStudents.slice(startIndex, startIndex + PAGE_SIZE);
+
+    const card = document.createElement('div');
+    card.className = 'dept-card';
+    card.id = `class-card-${encodeURIComponent(key)}`;
+
+    card.innerHTML = `
+      <div class="dept-card-header">
+        <div class="dept-title-box">
+          <i class="ri-building-4-line icon-gradient"></i>
+          <div>
+            <h4>${escapeHtml(deptName)}</h4>
+            <span class="student-tag" style="background: var(--primary-light); color: var(--primary); font-weight:700;">${escapeHtml(levelName)}</span>
+          </div>
+        </div>
+        <div class="dept-card-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="markAllPresentForGroup('${escapeJs(key)}')">
+            <i class="ri-check-double-line"></i> Mark Class Present
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveGroupAttendance('${escapeJs(key)}')">
+            <i class="ri-save-line"></i> Save Roster
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Table (Max 5 per page) -->
+      <div class="compact-table-wrapper">
+        <table class="compact-table">
+          <thead>
+            <tr>
+              <th>Student Roster</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${paginatedStudents.map(student => {
+              const currentStatus = attendanceState[student.id] || 'Present';
+              const avatarUrl = student.avatar || generateInitialsAvatar(student.fullName);
+
+              return `
+                <tr id="row-std-${student.id}">
+                  <td>
+                    <div class="table-student-flex">
+                      <img class="table-student-avatar" src="${avatarUrl}" alt="${escapeHtml(student.fullName)}">
+                      <div>
+                        <div class="table-student-name">${escapeHtml(student.fullName)}</div>
+                        <div class="table-student-code">${escapeHtml(student.studentCode)}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="status-pill-group">
+                      <label class="status-option">
+                        <input type="radio" name="status-${student.id}" value="Present" ${currentStatus === 'Present' ? 'checked' : ''} onchange="updateStudentStatus('${student.id}', 'Present')">
+                        <span class="status-btn opt-present">Present</span>
+                      </label>
+                      <label class="status-option">
+                        <input type="radio" name="status-${student.id}" value="Absent" ${currentStatus === 'Absent' ? 'checked' : ''} onchange="updateStudentStatus('${student.id}', 'Absent')">
+                        <span class="status-btn opt-absent">Absent</span>
+                      </label>
+                      <label class="status-option">
+                        <input type="radio" name="status-${student.id}" value="Late" ${currentStatus === 'Late' ? 'checked' : ''} onchange="updateStudentStatus('${student.id}', 'Late')">
+                        <span class="status-btn opt-late">Late</span>
+                      </label>
+                      <label class="status-option">
+                        <input type="radio" name="status-${student.id}" value="Excused" ${currentStatus === 'Excused' ? 'checked' : ''} onchange="updateStudentStatus('${student.id}', 'Excused')">
+                        <span class="status-btn opt-excused">Excused</span>
+                      </label>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Card Footer & Pagination (Max 5 per page) -->
+      <div class="dept-card-footer">
+        <div class="table-pagination-bar">
+          <button type="button" class="btn-page" ${currentPage <= 1 ? 'disabled' : ''} onclick="changeGroupPage('${escapeJs(key)}', ${currentPage - 1})">
+            <i class="ri-arrow-left-s-line"></i> Prev
+          </button>
+          <span class="page-indicator">Page ${currentPage} of ${totalPages}</span>
+          <button type="button" class="btn-page" ${currentPage >= totalPages ? 'disabled' : ''} onclick="changeGroupPage('${escapeJs(key)}', ${currentPage + 1})">
+            Next <i class="ri-arrow-right-s-line"></i>
+          </button>
+        </div>
+        <span style="font-size: 0.75rem; color: var(--text-tertiary);">Showing ${paginatedStudents.length} of ${groupStudents.length}</span>
+      </div>
+    `;
+
+    deptTablesContainer.appendChild(card);
+  });
+}
+
+// Change Group Page
+window.changeGroupPage = function(key, newPage) {
+  deptPagination[key] = newPage;
+  renderDepartmentTables();
+};
+
+// Update individual student status
+window.updateStudentStatus = function(studentId, status) {
+  attendanceState[studentId] = status;
+  updateAttendanceStatsSummary();
+};
+
+// Mark all students in a class group as Present
+window.markAllPresentForGroup = function(key) {
+  const [deptName, levelName] = key.split(' || ');
+  const groupStudents = allStudents.filter(s => (s.department || 'General') === deptName && (s.grade || 'Year 1') === levelName);
+  groupStudents.forEach(s => {
+    attendanceState[s.id] = 'Present';
+  });
+  renderDepartmentTables();
+  updateAttendanceStatsSummary();
+  showToast(`Marked ${deptName} (${levelName}) as Present.`, 'info');
+};
+
+// Global Mark All Present
+btnMarkAllPresentGlobal.addEventListener('click', () => {
+  let targetStudents = allStudents;
+  if (activeLevelFilter !== 'ALL') {
+    targetStudents = allStudents.filter(s => s.grade === activeLevelFilter);
+  }
+  targetStudents.forEach(s => {
+    attendanceState[s.id] = 'Present';
+  });
+  renderDepartmentTables();
+  updateAttendanceStatsSummary();
+  showToast('Marked selected class rosters as Present.', 'success');
+});
+
+// Update live attendance summary pill counts
+function updateAttendanceStatsSummary() {
+  let targetStudents = allStudents;
+  if (activeLevelFilter !== 'ALL') {
+    targetStudents = allStudents.filter(s => s.grade === activeLevelFilter);
+  }
+
+  let present = 0, absent = 0, late = 0, excused = 0;
+  targetStudents.forEach(s => {
+    const st = attendanceState[s.id] || 'Present';
+    if (st === 'Present') present++;
+    else if (st === 'Absent') absent++;
+    else if (st === 'Late') late++;
+    else if (st === 'Excused') excused++;
+  });
+
+  document.getElementById('count-present').textContent = present;
+  document.getElementById('count-absent').textContent = absent;
+  document.getElementById('count-late').textContent = late;
+  document.getElementById('count-excused').textContent = excused;
+}
+
+// Save Attendance Records for a specific Class Roster
+window.saveGroupAttendance = async function(key) {
+  const date = attendanceDateInput.value;
+  const [deptName, levelName] = key.split(' || ');
+  const groupStudents = allStudents.filter(s => (s.department || 'General') === deptName && (s.grade || 'Year 1') === levelName);
+
+  const records = groupStudents.map(s => ({
+    studentId: s.id,
+    department: deptName,
+    status: attendanceState[s.id] || 'Present'
+  }));
+
+  try {
+    const response = await fetch('/api/attendance', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ date, records })
+    });
+
+    const result = await response.json();
+    if (result.success) {
+      showToast(`💾 Attendance saved for ${deptName} (${levelName})!`, 'success');
+    } else {
+      showToast(result.error || 'Failed to save attendance.', 'error');
+    }
+  } catch (error) {
+    console.error('Save error:', error);
+    showToast('Network error while saving attendance.', 'error');
   }
 };
 
