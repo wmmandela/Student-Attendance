@@ -9,8 +9,18 @@ const PAGE_SIZE = 5;
 // DOM Elements
 const tabRegister = document.getElementById('tab-register');
 const tabAttendance = document.getElementById('tab-attendance');
+const tabReports = document.getElementById('tab-reports');
+const tabSearch = document.getElementById('tab-search');
+
 const viewRegister = document.getElementById('view-register');
 const viewAttendance = document.getElementById('view-attendance');
+const viewReports = document.getElementById('view-reports');
+const viewSearch = document.getElementById('view-search');
+
+// Reports DOM Elements
+let reportsData = null;
+let reportCurrentPage = 1;
+const REPORT_PAGE_SIZE = 5;
 
 const form = document.getElementById('registration-form');
 const btnReset = document.getElementById('btn-reset-form');
@@ -19,6 +29,12 @@ const submitIcon = document.getElementById('submit-icon');
 const submitText = document.getElementById('submit-text');
 const studentsContainer = document.getElementById('students-container');
 const filterInput = document.getElementById('filter-search');
+
+const searchInput = document.getElementById('student-search-input');
+const searchDepartment = document.getElementById('search-department');
+const searchLevel = document.getElementById('search-level');
+const searchResults = document.getElementById('search-results');
+
 const studentCountBadge = document.getElementById('student-count-badge');
 const statTotalStudents = document.getElementById('stat-total-students');
 const statTotalDepts = document.getElementById('stat-total-depts');
@@ -40,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchStats();
   setupFormEventListeners();
   setupFilterEventListener();
+  setupSearchEventListeners();
 });
 
 // Setup Navigation Tabs
@@ -47,17 +64,57 @@ function setupNavigationTabs() {
   tabRegister.addEventListener('click', () => {
     tabRegister.classList.add('active');
     tabAttendance.classList.remove('active');
+    if (tabReports) tabReports.classList.remove('active');
+    if (tabSearch) tabSearch.classList.remove('active');
+
     viewRegister.classList.remove('hidden');
     viewAttendance.classList.add('hidden');
+    if (viewReports) viewReports.classList.add('hidden');
+    if (viewSearch) viewSearch.classList.add('hidden');
   });
 
   tabAttendance.addEventListener('click', () => {
     tabAttendance.classList.add('active');
     tabRegister.classList.remove('active');
+    if (tabReports) tabReports.classList.remove('active');
+    if (tabSearch) tabSearch.classList.remove('active');
+
     viewAttendance.classList.remove('hidden');
     viewRegister.classList.add('hidden');
+    if (viewReports) viewReports.classList.add('hidden');
+    if (viewSearch) viewSearch.classList.add('hidden');
     loadAttendanceView();
   });
+
+  if (tabReports) {
+    tabReports.addEventListener('click', () => {
+      tabReports.classList.add('active');
+      tabRegister.classList.remove('active');
+      tabAttendance.classList.remove('active');
+      if (tabSearch) tabSearch.classList.remove('active');
+
+      if (viewReports) viewReports.classList.remove('hidden');
+      viewRegister.classList.add('hidden');
+      viewAttendance.classList.add('hidden');
+      if (viewSearch) viewSearch.classList.add('hidden');
+      loadReportsView();
+    });
+  }
+
+  if (tabSearch) {
+    tabSearch.addEventListener('click', () => {
+      tabSearch.classList.add('active');
+      tabRegister.classList.remove('active');
+      tabAttendance.classList.remove('active');
+      if (tabReports) tabReports.classList.remove('active');
+
+      if (viewSearch) viewSearch.classList.remove('hidden');
+      viewRegister.classList.add('hidden');
+      viewAttendance.classList.add('hidden');
+      if (viewReports) viewReports.classList.add('hidden');
+      loadSearchView();
+    });
+  }
 }
 
 // Setup Academic Level Filter Buttons
@@ -164,55 +221,75 @@ async function fetchStats() {
   }
 }
 
+function renderStudentCards(container, students) {
+    if (!students || students.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="ri-user-search-line"></i>
+                <p>No students found.</p>
+            </div>
+        `;
+
+        return;
+    }
+    container.innerHTML = "";
+    students.forEach(student => {
+        const formattedDate = new Date(student.registeredAt).toLocaleDateString(
+            "en-US",
+            {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+            }
+        );
+
+        const avatar =
+            student.avatar ||
+            generateInitialsAvatar(student.fullName);
+        const card = document.createElement("div");
+        card.className = "student-card-item";
+        card.dataset.id = student.id;
+        card.innerHTML = `
+            <div class="student-info-flex">
+                <img
+                    class="student-avatar-thumb"
+                    src="${avatar}"
+                    alt="${escapeHtml(student.fullName)}">
+                <div class="student-details">
+
+                    <h4>
+                        ${escapeHtml(student.fullName)}
+                        <span class="student-code">
+                            ${escapeHtml(student.studentCode)}
+                        </span>
+                    </h4>
+                    <div class="student-meta">
+                        <span class="student-tag">
+                            ${escapeHtml(student.department)}
+                        </span>
+                        <span class="student-tag">
+                            ${escapeHtml(student.grade)}
+                        </span>
+                        <span
+                            style="color:var(--text-tertiary);font-size:.72rem;">
+                            • Registered ${formattedDate}
+                        </span>
+                    </div>
+                    <div
+                        style="font-size:.76rem;color:var(--text-secondary);">
+                        <i class="ri-mail-line"></i>
+                        ${escapeHtml(student.email)}
+                    </div>
+                </div>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
 // Render Registered Students List Cards
 function renderStudentsList(students) {
-  if (!students || students.length === 0) {
-    studentsContainer.innerHTML = `
-      <div class="empty-state">
-        <i class="ri-user-search-line"></i>
-        <p>No registered students found.</p>
-        <small style="color: var(--text-tertiary);">Register a new student using the form on the left.</small>
-      </div>
-    `;
-    return;
-  }
+    renderStudentCards(studentsContainer, students);
 
-  studentsContainer.innerHTML = '';
-  students.forEach(student => {
-    const card = document.createElement('div');
-    card.className = 'student-card-item';
-    card.dataset.id = student.id;
-
-    const formattedDate = new Date(student.registeredAt).toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
-    });
-
-    const avatarUrl = student.avatar || generateInitialsAvatar(student.fullName);
-
-    card.innerHTML = `
-      <div class="student-info-flex">
-        <img class="student-avatar-thumb" src="${avatarUrl}" alt="${escapeHtml(student.fullName)}">
-        <div class="student-details">
-          <h4>${escapeHtml(student.fullName)} <span class="student-code">${escapeHtml(student.studentCode)}</span></h4>
-          <div class="student-meta">
-            <span class="student-tag">${escapeHtml(student.department)}</span>
-            <span class="student-tag">${escapeHtml(student.grade)}</span>
-            <span style="color: var(--text-tertiary); font-size: 0.72rem;">• Registered ${formattedDate}</span>
-          </div>
-          <div style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px;">
-            <i class="ri-mail-line" style="vertical-align: middle;"></i> ${escapeHtml(student.email)}
-            ${student.phone ? ` • <i class="ri-phone-line" style="vertical-align: middle;"></i> ${escapeHtml(student.phone)}` : ''}
-          </div>
-        </div>
-      </div>
-      <button type="button" class="btn-delete-student" title="Deregister Student" onclick="deleteStudentHandler('${student.id}', '${escapeJs(student.fullName)}')">
-        <i class="ri-delete-bin-line"></i>
-      </button>
-    `;
-    studentsContainer.appendChild(card);
-  });
 }
 
 // Client-side Search / Filter
@@ -230,13 +307,21 @@ function setupFilterEventListener() {
   });
 }
 
+function setupSearchEventListeners() {
+
+    if (!searchInput) return;
+    searchInput.addEventListener("input", performSearch);
+    searchDepartment.addEventListener("change", performSearch);
+    searchLevel.addEventListener("change", performSearch);
+
+}
+
 // Form Event Listeners & Validation
 function setupFormEventListeners() {
   fullNameInput.addEventListener('input', () => {
     updateAvatarPreview();
     clearFieldError('fullName');
   });
-
   const fields = ['studentCode', 'email', 'department', 'grade'];
   fields.forEach(fieldId => {
     const input = document.getElementById(fieldId);
@@ -356,7 +441,6 @@ function clearFieldError(fieldId) {
   if (input) input.classList.remove('is-invalid');
   if (errorEl) errorEl.textContent = '';
 }
-
 // Delete Student Handler
 window.deleteStudentHandler = async function(id, name) {
   if (!confirm(`Are you sure you want to deregister student "${name}"?`)) {
@@ -426,6 +510,15 @@ async function loadAttendanceView() {
   }
 }
 
+function loadSearchView() {
+    document.getElementById("search-results").innerHTML = `
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading students...</p>
+        </div>
+    `;
+    renderSearchResults(allStudents);
+}
 // Render class roster tables strictly separated by [Department] + [Academic Level]
 function renderDepartmentTables() {
   if (!allStudents || allStudents.length === 0) {
@@ -686,28 +779,106 @@ function updateStudentCount(count) {
   studentCountBadge.textContent = `${count} ${count === 1 ? 'Student' : 'Students'}`;
 }
 
-function showToast(message, type = 'success') {
-  const container = document.getElementById('toast-container');
-  const toast = document.createElement('div');
-  toast.className = `toast ${type}`;
+function performSearch() {
 
-  const iconClass = type === 'success' ? 'ri-checkbox-circle-fill' : type === 'error' ? 'ri-error-warning-fill' : 'ri-information-fill';
+    let results = [...allStudents];
+    const keyword = searchInput.value.toLowerCase().trim();
+    const department = searchDepartment.value;
+    const level = searchLevel.value;
 
-  toast.innerHTML = `
-    <i class="${iconClass}"></i>
-    <span>${escapeHtml(message)}</span>
-  `;
+    if (keyword) {
+        results = results.filter(student =>
+            student.fullName.toLowerCase().includes(keyword) ||
+            student.studentCode.toLowerCase().includes(keyword) ||
+            student.email.toLowerCase().includes(keyword)
+        );
+    }
+    if (department) {
 
-  container.appendChild(toast);
-
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateX(100%)';
-    toast.style.transition = 'all 0.3s ease-out';
-    setTimeout(() => toast.remove(), 300);
-  }, 4000);
+        results = results.filter(student =>
+            student.department === department
+        );
+    }
+    if (level) {
+        results = results.filter(student =>
+            student.grade === level
+        );
+    }
+    renderSearchResults(results);
 }
 
+function renderSearchResults(students) {
+    // No students found
+    if (students.length === 0) {
+        searchResults.innerHTML = `
+            <div class="empty-state">
+                <i class="ri-user-search-line"></i>
+                <h3>No students found</h3>
+                <p>Try a different name, student ID, department or academic level.</p>
+            </div>
+        `;
+        return;
+    }
+    // Build student cards
+    searchResults.innerHTML = students.map(student => {
+
+        const avatar = student.avatar || generateInitialsAvatar(student.fullName);
+
+        const registeredDate = new Date(student.registeredAt).toLocaleDateString(
+            "en-US",
+            {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+            }
+        );
+        return `
+            <div class="student-card-item">
+                <div class="student-info-flex">
+                    <img
+                        class="student-avatar-thumb"
+                        src="${avatar}"
+                        alt="${escapeHtml(student.fullName)}">
+
+                    <div class="student-details">
+
+                        <h4>
+                            ${escapeHtml(student.fullName)}
+                            <span class="student-code">
+                                ${escapeHtml(student.studentCode)}
+                            </span>
+                        </h4>
+                        <div class="student-meta">
+                            <span class="student-tag">
+                                ${escapeHtml(student.department)}
+                            </span>
+                            <span class="student-tag">
+                                ${escapeHtml(student.grade)}
+                            </span>
+                            <span style="color: var(--text-tertiary); font-size:0.75rem;">
+                                Registered ${registeredDate}
+                            </span>
+                        </div>
+                        <div style="margin-top:6px; color:var(--text-secondary);">
+                            <i class="ri-mail-line"></i>
+                            ${escapeHtml(student.email)}
+                        </div>
+                        ${
+                            student.phone
+                            ? `
+                            <div style="margin-top:4px; color:var(--text-secondary);">
+                                <i class="ri-phone-line"></i>
+                                ${escapeHtml(student.phone)}
+                            </div>
+                            `
+                            : ""
+                        }
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
 function escapeHtml(str) {
   if (!str) return '';
   return str.replace(/[&<>"']/g, match => {
@@ -719,4 +890,261 @@ function escapeHtml(str) {
 function escapeJs(str) {
   if (!str) return '';
   return str.replace(/'/g, "\\'");
+}
+
+// ==========================================================================
+// ATTENDANCE REPORTS MODULE LOGIC
+// ==========================================================================
+
+async function loadReportsView() {
+  const reportsDeptContainer = document.getElementById('reports-dept-container');
+  const reportsTableBody = document.getElementById('reports-table-body');
+  
+  if (reportsDeptContainer) {
+    reportsDeptContainer.innerHTML = `
+      <div class="loading-state" style="grid-column: 1 / -1;">
+        <div class="spinner"></div>
+        <p>Loading attendance analytics & performance metrics...</p>
+      </div>
+    `;
+  }
+
+  try {
+    const res = await fetch('/api/reports');
+    const result = await res.json();
+
+    if (result.success && result.data) {
+      reportsData = result.data;
+      
+      // 1. Render Hero Stats
+      document.getElementById('report-overall-rate').textContent = `${reportsData.overallRate}%`;
+      document.getElementById('report-total-sessions').textContent = reportsData.totalSessions;
+      
+      // 2. Render Department Performance Cards
+      renderDepartmentPerformanceCards(reportsData.departmentReports);
+
+      // 3. Setup Reports Listeners (Search, Filter, Export, Pagination)
+      setupReportsEventListeners();
+
+      // 4. Render Student Reports Table
+      reportCurrentPage = 1;
+      filterAndRenderReportsTable();
+    }
+  } catch (error) {
+    console.error('Error loading reports view:', error);
+    showToast('Failed to load attendance report data.', 'error');
+  }
+}
+
+function renderDepartmentPerformanceCards(deptReports) {
+  const container = document.getElementById('reports-dept-container');
+  if (!container) return;
+
+  if (!deptReports || deptReports.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state" style="grid-column: 1 / -1;">
+        <i class="ri-bar-chart-line"></i>
+        <p>No departmental attendance data recorded yet.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = deptReports.map(dept => {
+    let rateClass = 'high';
+    if (dept.attendanceRate < 75) rateClass = 'low';
+    else if (dept.attendanceRate < 85) rateClass = 'medium';
+
+    return `
+      <div class="dept-perf-card">
+        <div class="dept-perf-header">
+          <span class="dept-perf-title">${escapeHtml(dept.department)}</span>
+          <span class="rate-badge ${rateClass}">${dept.attendanceRate}% Attendance</span>
+        </div>
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill ${rateClass}" style="width: ${dept.attendanceRate}%;"></div>
+        </div>
+        <div style="margin-top: 0.75rem; display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-tertiary);">
+          <span>Tracked: ${dept.totalClasses} classes</span>
+          <span>Present: ${dept.presentCount} | Absent: ${dept.absentCount}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+let reportsSearchListenerSetup = false;
+function setupReportsEventListeners() {
+  const searchInput = document.getElementById('report-search-input');
+  const deptSelect = document.getElementById('report-dept-select');
+  const levelSelect = document.getElementById('report-level-select');
+  const btnExport = document.getElementById('btn-export-csv');
+  const btnPrev = document.getElementById('btn-report-prev');
+  const btnNext = document.getElementById('btn-report-next');
+
+  if (reportsSearchListenerSetup) return;
+  reportsSearchListenerSetup = true;
+
+  if (searchInput) searchInput.addEventListener('input', () => { reportCurrentPage = 1; filterAndRenderReportsTable(); });
+  if (deptSelect) deptSelect.addEventListener('change', () => { reportCurrentPage = 1; filterAndRenderReportsTable(); });
+  if (levelSelect) levelSelect.addEventListener('change', () => { reportCurrentPage = 1; filterAndRenderReportsTable(); });
+  if (btnExport) btnExport.addEventListener('click', exportReportsToCSV);
+
+  if (btnPrev) {
+    btnPrev.addEventListener('click', () => {
+      if (reportCurrentPage > 1) {
+        reportCurrentPage--;
+        filterAndRenderReportsTable();
+      }
+    });
+  }
+
+  if (btnNext) {
+    btnNext.addEventListener('click', () => {
+      const filtered = getFilteredStudentReports();
+      const totalPages = Math.ceil(filtered.length / REPORT_PAGE_SIZE) || 1;
+      if (reportCurrentPage < totalPages) {
+        reportCurrentPage++;
+        filterAndRenderReportsTable();
+      }
+    });
+  }
+}
+
+function getFilteredStudentReports() {
+  if (!reportsData || !reportsData.studentReports) return [];
+
+  const searchInput = document.getElementById('report-search-input');
+  const deptSelect = document.getElementById('report-dept-select');
+  const levelSelect = document.getElementById('report-level-select');
+
+  const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+  const dept = deptSelect ? deptSelect.value : 'ALL';
+  const level = levelSelect ? levelSelect.value : 'ALL';
+
+  return reportsData.studentReports.filter(s => {
+    const matchesQuery = !query || s.fullName.toLowerCase().includes(query) || s.studentCode.toLowerCase().includes(query) || s.email.toLowerCase().includes(query);
+    const matchesDept = dept === 'ALL' || s.department === dept;
+    const matchesLevel = level === 'ALL' || s.grade === level;
+    return matchesQuery && matchesDept && matchesLevel;
+  });
+}
+
+function filterAndRenderReportsTable() {
+  const tbody = document.getElementById('reports-table-body');
+  const badge = document.getElementById('report-student-count-badge');
+  const prevBtn = document.getElementById('btn-report-prev');
+  const nextBtn = document.getElementById('btn-report-next');
+  const pageIndicator = document.getElementById('report-page-indicator');
+  const showingText = document.getElementById('report-showing-text');
+
+  if (!tbody) return;
+
+  const filtered = getFilteredStudentReports();
+  if (badge) badge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Student' : 'Students'}`;
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="9" style="text-align: center; padding: 2rem; color: var(--text-tertiary);">
+          <i class="ri-user-search-line" style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem;"></i>
+          No student records match the selected report filters.
+        </td>
+      </tr>
+    `;
+    if (pageIndicator) pageIndicator.textContent = 'Page 1 of 1';
+    if (showingText) showingText.textContent = 'Showing 0 records';
+    if (prevBtn) prevBtn.disabled = true;
+    if (nextBtn) nextBtn.disabled = true;
+    return;
+  }
+
+  const totalPages = Math.ceil(filtered.length / REPORT_PAGE_SIZE);
+  if (reportCurrentPage > totalPages) reportCurrentPage = totalPages;
+  if (reportCurrentPage < 1) reportCurrentPage = 1;
+
+  const startIndex = (reportCurrentPage - 1) * REPORT_PAGE_SIZE;
+  const paginated = filtered.slice(startIndex, startIndex + REPORT_PAGE_SIZE);
+
+  tbody.innerHTML = paginated.map(st => {
+    let statusClass = 'excellent';
+    if (st.statusLabel === 'Good') statusClass = 'good';
+    else if (st.statusLabel === 'At Risk') statusClass = 'at-risk';
+    else if (st.statusLabel === 'Critical') statusClass = 'critical';
+
+    const avatarUrl = st.avatar || generateInitialsAvatar(st.fullName);
+
+    return `
+      <tr>
+        <td>
+          <div class="table-student-flex">
+            <img class="table-student-avatar" src="${avatarUrl}" alt="${escapeHtml(st.fullName)}">
+            <div>
+              <div class="table-student-name">${escapeHtml(st.fullName)}</div>
+              <div class="table-student-code">${escapeHtml(st.studentCode)}</div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div style="font-weight:600; color: var(--text-primary);">${escapeHtml(st.department)}</div>
+          <div style="font-size:0.75rem; color: var(--text-tertiary);">${escapeHtml(st.grade)}</div>
+        </td>
+        <td style="font-weight: 600;">${st.totalClasses}</td>
+        <td><span class="badge badge-success">${st.presentCount}</span></td>
+        <td><span class="badge badge-danger">${st.absentCount}</span></td>
+        <td><span class="badge badge-warning">${st.lateCount}</span></td>
+        <td><span class="badge badge-info">${st.excusedCount}</span></td>
+        <td>
+          <div style="font-weight: 700;">${st.attendanceRate}%</div>
+        </td>
+        <td>
+          <span class="status-badge ${statusClass}">${st.statusLabel}</span>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  if (pageIndicator) pageIndicator.textContent = `Page ${reportCurrentPage} of ${totalPages}`;
+  if (showingText) showingText.textContent = `Showing ${paginated.length} of ${filtered.length} students`;
+  if (prevBtn) prevBtn.disabled = reportCurrentPage <= 1;
+  if (nextBtn) nextBtn.disabled = reportCurrentPage >= totalPages;
+}
+
+function exportReportsToCSV() {
+  const filtered = getFilteredStudentReports();
+  if (filtered.length === 0) {
+    showToast('No student data available to export.', 'error');
+    return;
+  }
+
+  const headers = ['Student ID', 'Full Name', 'Email', 'Department', 'Academic Level', 'Classes Tracked', 'Present', 'Absent', 'Late', 'Excused', 'Attendance Rate (%)', 'Status'];
+  const csvRows = [headers.join(',')];
+
+  filtered.forEach(s => {
+    const row = [
+      `"${s.studentCode}"`,
+      `"${s.fullName.replace(/"/g, '""')}"`,
+      `"${s.email}"`,
+      `"${s.department}"`,
+      `"${s.grade}"`,
+      s.totalClasses,
+      s.presentCount,
+      s.absentCount,
+      s.lateCount,
+      s.excusedCount,
+      `${s.attendanceRate}%`,
+      `"${s.statusLabel}"`
+    ];
+    csvRows.push(row.join(','));
+  });
+
+  const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.setAttribute('href', url);
+  link.setAttribute('download', `Student_Attendance_Report_${new Date().toISOString().split('T')[0]}.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showToast('📊 Attendance report exported to CSV!', 'success');
 }

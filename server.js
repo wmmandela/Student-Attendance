@@ -158,6 +158,17 @@ app.get('/api/stats', async (req, res) => {
   }
 });
 
+// GET /api/reports - Attendance Report Summary
+app.get('/api/reports', async (req, res) => {
+  try {
+    const report = await db.getAttendanceReportSummary();
+    res.json({ success: true, data: report });
+  } catch (error) {
+    console.error('Error generating attendance report:', error);
+    res.status(500).json({ success: false, error: 'Failed to generate attendance report.' });
+  }
+});
+
 // Serve frontend SPA fallback
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
