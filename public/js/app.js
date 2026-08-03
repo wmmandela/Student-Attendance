@@ -9,11 +9,18 @@ const PAGE_SIZE = 5;
 // DOM Elements
 const tabRegister = document.getElementById('tab-register');
 const tabAttendance = document.getElementById('tab-attendance');
+const tabReports = document.getElementById('tab-reports');
 const tabSearch = document.getElementById('tab-search');
 
 const viewRegister = document.getElementById('view-register');
 const viewAttendance = document.getElementById('view-attendance');
+const viewReports = document.getElementById('view-reports');
 const viewSearch = document.getElementById('view-search');
+
+// Reports DOM Elements
+let reportsData = null;
+let reportCurrentPage = 1;
+const REPORT_PAGE_SIZE = 5;
 
 const form = document.getElementById('registration-form');
 const btnReset = document.getElementById('btn-reset-form');
@@ -57,35 +64,57 @@ function setupNavigationTabs() {
   tabRegister.addEventListener('click', () => {
     tabRegister.classList.add('active');
     tabAttendance.classList.remove('active');
-    tabSearch.classList.remove('active');
-      
+    if (tabReports) tabReports.classList.remove('active');
+    if (tabSearch) tabSearch.classList.remove('active');
+
     viewRegister.classList.remove('hidden');
     viewAttendance.classList.add('hidden');
-    viewSearch.classList.add('hidden');
+    if (viewReports) viewReports.classList.add('hidden');
+    if (viewSearch) viewSearch.classList.add('hidden');
   });
 
-    tabAttendance.addEventListener('click', () => {
+  tabAttendance.addEventListener('click', () => {
     tabAttendance.classList.add('active');
     tabRegister.classList.remove('active');
-    tabSearch.classList.remove('active');
-        
+    if (tabReports) tabReports.classList.remove('active');
+    if (tabSearch) tabSearch.classList.remove('active');
+
     viewAttendance.classList.remove('hidden');
     viewRegister.classList.add('hidden');
-    tabSearch.classList.remove('active');
+    if (viewReports) viewReports.classList.add('hidden');
+    if (viewSearch) viewSearch.classList.add('hidden');
     loadAttendanceView();
+  });
+
+  if (tabReports) {
+    tabReports.addEventListener('click', () => {
+      tabReports.classList.add('active');
+      tabRegister.classList.remove('active');
+      tabAttendance.classList.remove('active');
+      if (tabSearch) tabSearch.classList.remove('active');
+
+      if (viewReports) viewReports.classList.remove('hidden');
+      viewRegister.classList.add('hidden');
+      viewAttendance.classList.add('hidden');
+      if (viewSearch) viewSearch.classList.add('hidden');
+      loadReportsView();
     });
-    
+  }
+
+  if (tabSearch) {
     tabSearch.addEventListener('click', () => {
-    tabSearch.classList.add('active');
-    tabRegister.classList.remove('active');
-    tabAttendance.classList.remove('active');
-    viewSearch.classList.remove('hidden');
-    viewRegister.classList.add('hidden');
-    viewAttendance.classList.add('hidden');
+      tabSearch.classList.add('active');
+      tabRegister.classList.remove('active');
+      tabAttendance.classList.remove('active');
+      if (tabReports) tabReports.classList.remove('active');
 
-    loadSearchView();
-
+      if (viewSearch) viewSearch.classList.remove('hidden');
+      viewRegister.classList.add('hidden');
+      viewAttendance.classList.add('hidden');
+      if (viewReports) viewReports.classList.add('hidden');
+      loadSearchView();
     });
+  }
 }
 
 // Setup Academic Level Filter Buttons
@@ -861,4 +890,261 @@ function escapeHtml(str) {
 function escapeJs(str) {
   if (!str) return '';
   return str.replace(/'/g, "\\'");
+}
+
+// ==========================================================================
+// ATTENDANCE REPORTS MODULE LOGIC
+// ==========================================================================
+
+async function loadReportsView() {
+  const reportsDeptContainer = document.getElementById('reports-dept-container');
+  const reportsTableBody = document.getElementById('reports-table-body');
+  
+  if (reportsDeptContainer) {
+    reportsDeptContainer.innerHTML = `
+      <div class="loading-state" style="grid-column: 1 / -1;">
+        <div class="spinner"></div>
+        <p>Loading attendance analytics & performance metrics...</p>
+      </div>
+    `;
+  }
+
+  try {
+    const res = await fetch('/api/reports');
+    const result = await res.json();
+
+    if (result.success && result.data) {
+      reportsData = result.data;
+      
+      // 1. Render Hero Stats
+      document.getElementById('report-overall-rate').textContent = `${reportsData.overallRate}%`;
+      document.getElementById('report-total-sessions').textContent = reportsData.totalSessions;
+      
+      // 2. Render Department Performance Cards
+      renderDepartmentPerformanceCards(reportsData.departmentReports);
+
+      // 3. Setup Reports Listeners (Search, Filter, Export, Pagination)
+      setupReportsEventListeners();
+
+      // 4. Render Student Reports Table
+      reportCurrentPage = 1;
+      filterAndRenderReportsTable();
+    }
+  } catch (error) {
+    console.error('Error loading reports view:', error);
+    showToast('Failed to load attendance report data.', 'error');
+  }
+}
+
+function renderDepartmentPerformanceCards(deptReports) {
+  const container = document.getElementById('reports-dept-container');
+  if (!container) return;
+
+  if (!deptReports || deptReports.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state" style="grid-column: 1 / -1;">
+        <i class="ri-bar-chart-line"></i>
+        <p>No departmental attendance data recorded yet.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = deptReports.map(dept => {
+    let rateClass = 'high';
+    if (dept.attendanceRate < 75) rateClass = 'low';
+    else if (dept.attendanceRate < 85) rateClass = 'medium';
+
+    return `
+      <div class="dept-perf-card">
+        <div class="dept-perf-header">
+          <span class="dept-perf-title">${escapeHtml(dept.department)}</span>
+          <span class="rate-badge ${rateClass}">${dept.attendanceRate}% Attendance</span>
+        </div>
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill ${rateClass}" style="width: ${dept.attendanceRate}%;"></div>
+        </div>
+        <div style="margin-top: 0.75rem; display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-tertiary);">
+          <span>Tracked: ${dept.totalClasses} classes</span>
+          <span>Present: ${dept.presentCount} | Absent: ${dept.absentCount}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+let reportsSearchListenerSetup = false;
+function setupReportsEventListeners() {
+  const searchInput = document.getElementById('report-search-input');
+  const deptSelect = document.getElementById('report-dept-select');
+  const levelSelect = document.getElementById('report-level-select');
+  const btnExport = document.getElementById('btn-export-csv');
+  const btnPrev = document.getElementById('btn-report-prev');
+  const btnNext = document.getElementById('btn-report-next');
+
+  if (reportsSearchListenerSetup) return;
+  reportsSearchListenerSetup = true;
+
+  if (searchInput) searchInput.addEventListener('input', () => { reportCurrentPage = 1; filterAndRenderReportsTable(); });
+  if (deptSelect) deptSelect.addEventListener('change', () => { reportCurrentPage = 1; filterAndRenderReportsTable(); });
+  if (levelSelect) levelSelect.addEventListener('change', () => { reportCurrentPage = 1; filterAndRenderReportsTable(); });
+  if (btnExport) btnExport.addEventListener('click', exportReportsToCSV);
+
+  if (btnPrev) {
+    btnPrev.addEventListener('click', () => {
+      if (reportCurrentPage > 1) {
+        reportCurrentPage--;
+        filterAndRenderReportsTable();
+      }
+    });
+  }
+
+  if (btnNext) {
+    btnNext.addEventListener('click', () => {
+      const filtered = getFilteredStudentReports();
+      const totalPages = Math.ceil(filtered.length / REPORT_PAGE_SIZE) || 1;
+      if (reportCurrentPage < totalPages) {
+        reportCurrentPage++;
+        filterAndRenderReportsTable();
+      }
+    });
+  }
+}
+
+function getFilteredStudentReports() {
+  if (!reportsData || !reportsData.studentReports) return [];
+
+  const searchInput = document.getElementById('report-search-input');
+  const deptSelect = document.getElementById('report-dept-select');
+  const levelSelect = document.getElementById('report-level-select');
+
+  const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+  const dept = deptSelect ? deptSelect.value : 'ALL';
+  const level = levelSelect ? levelSelect.value : 'ALL';
+
+  return reportsData.studentReports.filter(s => {
+    const matchesQuery = !query || s.fullName.toLowerCase().includes(query) || s.studentCode.toLowerCase().includes(query) || s.email.toLowerCase().includes(query);
+    const matchesDept = dept === 'ALL' || s.department === dept;
+    const matchesLevel = level === 'ALL' || s.grade === level;
+    return matchesQuery && matchesDept && matchesLevel;
+  });
+}
+
+function filterAndRenderReportsTable() {
+  const tbody = document.getElementById('reports-table-body');
+  const badge = document.getElementById('report-student-count-badge');
+  const prevBtn = document.getElementById('btn-report-prev');
+  const nextBtn = document.getElementById('btn-report-next');
+  const pageIndicator = document.getElementById('report-page-indicator');
+  const showingText = document.getElementById('report-showing-text');
+
+  if (!tbody) return;
+
+  const filtered = getFilteredStudentReports();
+  if (badge) badge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Student' : 'Students'}`;
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="9" style="text-align: center; padding: 2rem; color: var(--text-tertiary);">
+          <i class="ri-user-search-line" style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem;"></i>
+          No student records match the selected report filters.
+        </td>
+      </tr>
+    `;
+    if (pageIndicator) pageIndicator.textContent = 'Page 1 of 1';
+    if (showingText) showingText.textContent = 'Showing 0 records';
+    if (prevBtn) prevBtn.disabled = true;
+    if (nextBtn) nextBtn.disabled = true;
+    return;
+  }
+
+  const totalPages = Math.ceil(filtered.length / REPORT_PAGE_SIZE);
+  if (reportCurrentPage > totalPages) reportCurrentPage = totalPages;
+  if (reportCurrentPage < 1) reportCurrentPage = 1;
+
+  const startIndex = (reportCurrentPage - 1) * REPORT_PAGE_SIZE;
+  const paginated = filtered.slice(startIndex, startIndex + REPORT_PAGE_SIZE);
+
+  tbody.innerHTML = paginated.map(st => {
+    let statusClass = 'excellent';
+    if (st.statusLabel === 'Good') statusClass = 'good';
+    else if (st.statusLabel === 'At Risk') statusClass = 'at-risk';
+    else if (st.statusLabel === 'Critical') statusClass = 'critical';
+
+    const avatarUrl = st.avatar || generateInitialsAvatar(st.fullName);
+
+    return `
+      <tr>
+        <td>
+          <div class="table-student-flex">
+            <img class="table-student-avatar" src="${avatarUrl}" alt="${escapeHtml(st.fullName)}">
+            <div>
+              <div class="table-student-name">${escapeHtml(st.fullName)}</div>
+              <div class="table-student-code">${escapeHtml(st.studentCode)}</div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div style="font-weight:600; color: var(--text-primary);">${escapeHtml(st.department)}</div>
+          <div style="font-size:0.75rem; color: var(--text-tertiary);">${escapeHtml(st.grade)}</div>
+        </td>
+        <td style="font-weight: 600;">${st.totalClasses}</td>
+        <td><span class="badge badge-success">${st.presentCount}</span></td>
+        <td><span class="badge badge-danger">${st.absentCount}</span></td>
+        <td><span class="badge badge-warning">${st.lateCount}</span></td>
+        <td><span class="badge badge-info">${st.excusedCount}</span></td>
+        <td>
+          <div style="font-weight: 700;">${st.attendanceRate}%</div>
+        </td>
+        <td>
+          <span class="status-badge ${statusClass}">${st.statusLabel}</span>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  if (pageIndicator) pageIndicator.textContent = `Page ${reportCurrentPage} of ${totalPages}`;
+  if (showingText) showingText.textContent = `Showing ${paginated.length} of ${filtered.length} students`;
+  if (prevBtn) prevBtn.disabled = reportCurrentPage <= 1;
+  if (nextBtn) nextBtn.disabled = reportCurrentPage >= totalPages;
+}
+
+function exportReportsToCSV() {
+  const filtered = getFilteredStudentReports();
+  if (filtered.length === 0) {
+    showToast('No student data available to export.', 'error');
+    return;
+  }
+
+  const headers = ['Student ID', 'Full Name', 'Email', 'Department', 'Academic Level', 'Classes Tracked', 'Present', 'Absent', 'Late', 'Excused', 'Attendance Rate (%)', 'Status'];
+  const csvRows = [headers.join(',')];
+
+  filtered.forEach(s => {
+    const row = [
+      `"${s.studentCode}"`,
+      `"${s.fullName.replace(/"/g, '""')}"`,
+      `"${s.email}"`,
+      `"${s.department}"`,
+      `"${s.grade}"`,
+      s.totalClasses,
+      s.presentCount,
+      s.absentCount,
+      s.lateCount,
+      s.excusedCount,
+      `${s.attendanceRate}%`,
+      `"${s.statusLabel}"`
+    ];
+    csvRows.push(row.join(','));
+  });
+
+  const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.setAttribute('href', url);
+  link.setAttribute('download', `Student_Attendance_Report_${new Date().toISOString().split('T')[0]}.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showToast('📊 Attendance report exported to CSV!', 'success');
 }
