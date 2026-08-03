@@ -40,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchStats();
   setupFormEventListeners();
   setupFilterEventListener();
+  setupDeptTablesDelegation();
 });
 
 // Setup Navigation Tabs
@@ -199,7 +200,7 @@ function renderStudentsList(students) {
           <div class="student-meta">
             <span class="student-tag">${escapeHtml(student.department)}</span>
             <span class="student-tag">${escapeHtml(student.grade)}</span>
-            <span style="color: var(--text-tertiary); font-size: 0.72rem;">• Registered ${formattedDate}</span>
+            <span style="color: var(--text-tertiary); font-size: 0.72rem;">• Registered ${escapeHtml(formattedDate)}</span>
           </div>
           <div style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px;">
             <i class="ri-mail-line" style="vertical-align: middle;"></i> ${escapeHtml(student.email)}
@@ -207,7 +208,7 @@ function renderStudentsList(students) {
           </div>
         </div>
       </div>
-      <button type="button" class="btn-delete-student" title="Deregister Student" onclick="deleteStudentHandler('${student.id}', '${escapeJs(student.fullName)}')">
+      <button type="button" class="btn-delete-student" title="Deregister Student" data-action="delete-student" data-id="${escapeHtml(student.id)}" data-name="${escapeHtml(student.fullName)}">
         <i class="ri-delete-bin-line"></i>
       </button>
     `;
@@ -215,19 +216,32 @@ function renderStudentsList(students) {
   });
 }
 
-// Client-side Search / Filter
+// Client-side Search / Filter & Delete Event Delegation
 function setupFilterEventListener() {
-  filterInput.addEventListener('input', (e) => {
-    const query = e.target.value.toLowerCase().trim();
-    const filtered = allStudents.filter(student => 
-      student.fullName.toLowerCase().includes(query) ||
-      student.studentCode.toLowerCase().includes(query) ||
-      student.email.toLowerCase().includes(query) ||
-      student.department.toLowerCase().includes(query)
-    );
-    renderStudentsList(filtered);
-    updateStudentCount(filtered.length);
-  });
+  if (filterInput) {
+    filterInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      const filtered = allStudents.filter(student => 
+        student.fullName.toLowerCase().includes(query) ||
+        student.studentCode.toLowerCase().includes(query) ||
+        student.email.toLowerCase().includes(query) ||
+        student.department.toLowerCase().includes(query)
+      );
+      renderStudentsList(filtered);
+      updateStudentCount(filtered.length);
+    });
+  }
+
+  if (studentsContainer) {
+    studentsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action="delete-student"]');
+      if (btn) {
+        const id = btn.getAttribute('data-id');
+        const name = btn.getAttribute('data-name');
+        deleteStudentHandler(id, name);
+      }
+    });
+  }
 }
 
 // Form Event Listeners & Validation
@@ -498,10 +512,10 @@ function renderDepartmentTables() {
           </div>
         </div>
         <div class="dept-card-actions">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="markAllPresentForGroup('${escapeJs(key)}')">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="mark-class-present" data-key="${escapeHtml(key)}">
             <i class="ri-check-double-line"></i> Mark Class Present
           </button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="saveGroupAttendance('${escapeJs(key)}')">
+          <button type="button" class="btn btn-primary btn-sm" data-action="save-roster" data-key="${escapeHtml(key)}">
             <i class="ri-save-line"></i> Save Roster
           </button>
         </div>
@@ -522,7 +536,7 @@ function renderDepartmentTables() {
               const avatarUrl = student.avatar || generateInitialsAvatar(student.fullName);
 
               return `
-                <tr id="row-std-${student.id}">
+                <tr id="row-std-${escapeHtml(student.id)}">
                   <td>
                     <div class="table-student-flex">
                       <img class="table-student-avatar" src="${avatarUrl}" alt="${escapeHtml(student.fullName)}">
@@ -535,19 +549,19 @@ function renderDepartmentTables() {
                   <td>
                     <div class="status-pill-group">
                       <label class="status-option">
-                        <input type="radio" name="status-${student.id}" value="Present" ${currentStatus === 'Present' ? 'checked' : ''} onchange="updateStudentStatus('${student.id}', 'Present')">
+                        <input type="radio" name="status-${escapeHtml(student.id)}" value="Present" ${currentStatus === 'Present' ? 'checked' : ''} data-action="update-status" data-student-id="${escapeHtml(student.id)}">
                         <span class="status-btn opt-present">Present</span>
                       </label>
                       <label class="status-option">
-                        <input type="radio" name="status-${student.id}" value="Absent" ${currentStatus === 'Absent' ? 'checked' : ''} onchange="updateStudentStatus('${student.id}', 'Absent')">
+                        <input type="radio" name="status-${escapeHtml(student.id)}" value="Absent" ${currentStatus === 'Absent' ? 'checked' : ''} data-action="update-status" data-student-id="${escapeHtml(student.id)}">
                         <span class="status-btn opt-absent">Absent</span>
                       </label>
                       <label class="status-option">
-                        <input type="radio" name="status-${student.id}" value="Late" ${currentStatus === 'Late' ? 'checked' : ''} onchange="updateStudentStatus('${student.id}', 'Late')">
+                        <input type="radio" name="status-${escapeHtml(student.id)}" value="Late" ${currentStatus === 'Late' ? 'checked' : ''} data-action="update-status" data-student-id="${escapeHtml(student.id)}">
                         <span class="status-btn opt-late">Late</span>
                       </label>
                       <label class="status-option">
-                        <input type="radio" name="status-${student.id}" value="Excused" ${currentStatus === 'Excused' ? 'checked' : ''} onchange="updateStudentStatus('${student.id}', 'Excused')">
+                        <input type="radio" name="status-${escapeHtml(student.id)}" value="Excused" ${currentStatus === 'Excused' ? 'checked' : ''} data-action="update-status" data-student-id="${escapeHtml(student.id)}">
                         <span class="status-btn opt-excused">Excused</span>
                       </label>
                     </div>
@@ -562,11 +576,11 @@ function renderDepartmentTables() {
       <!-- Card Footer & Pagination (Max 5 per page) -->
       <div class="dept-card-footer">
         <div class="table-pagination-bar">
-          <button type="button" class="btn-page" ${currentPage <= 1 ? 'disabled' : ''} onclick="changeGroupPage('${escapeJs(key)}', ${currentPage - 1})">
+          <button type="button" class="btn-page" ${currentPage <= 1 ? 'disabled' : ''} data-action="change-page" data-key="${escapeHtml(key)}" data-page="${currentPage - 1}">
             <i class="ri-arrow-left-s-line"></i> Prev
           </button>
           <span class="page-indicator">Page ${currentPage} of ${totalPages}</span>
-          <button type="button" class="btn-page" ${currentPage >= totalPages ? 'disabled' : ''} onclick="changeGroupPage('${escapeJs(key)}', ${currentPage + 1})">
+          <button type="button" class="btn-page" ${currentPage >= totalPages ? 'disabled' : ''} data-action="change-page" data-key="${escapeHtml(key)}" data-page="${currentPage + 1}">
             Next <i class="ri-arrow-right-s-line"></i>
           </button>
         </div>
@@ -575,6 +589,42 @@ function renderDepartmentTables() {
     `;
 
     deptTablesContainer.appendChild(card);
+  });
+}
+
+// Setup Event Delegation for Attendance Tables Container
+let deptTablesListenerSetup = false;
+function setupDeptTablesDelegation() {
+  if (deptTablesListenerSetup || !deptTablesContainer) return;
+  deptTablesListenerSetup = true;
+
+  deptTablesContainer.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+
+    const action = btn.getAttribute('data-action');
+    const key = btn.getAttribute('data-key');
+
+    if (action === 'mark-class-present' && key) {
+      markAllPresentForGroup(key);
+    } else if (action === 'save-roster' && key) {
+      saveGroupAttendance(key);
+    } else if (action === 'change-page' && key) {
+      const newPage = parseInt(btn.getAttribute('data-page'), 10);
+      if (!isNaN(newPage)) {
+        changeGroupPage(key, newPage);
+      }
+    }
+  });
+
+  deptTablesContainer.addEventListener('change', (e) => {
+    if (e.target.matches('input[type="radio"][data-action="update-status"]')) {
+      const studentId = e.target.getAttribute('data-student-id');
+      const status = e.target.value;
+      if (studentId && status) {
+        updateStudentStatus(studentId, status);
+      }
+    }
   });
 }
 

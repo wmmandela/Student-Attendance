@@ -38,10 +38,9 @@
           <i class="ri-checkbox-circle-line"></i>
           <span>Mark Attendance</span>
         </button>
-        <button class="nav-btn disabled" type="button" title="Module under development" disabled>
+        <button class="nav-btn" id="tab-reports" type="button">
           <i class="ri-bar-chart-box-line"></i>
           <span>Attendance Reports</span>
-          <span class="badge lock-badge"><i class="ri-lock-line"></i> Soon</span>
         </button>
         <button class="nav-btn disabled" type="button" title="Module under development" disabled>
           <i class="ri-search-2-line"></i>
@@ -325,6 +324,121 @@
       <!-- Class Roster Tables Container Grid (Separated by Dept & Year Level) -->
       <div class="dept-tables-grid" id="dept-tables-container">
         <!-- Dynamically rendered per department + academic level combo -->
+      </div>
+    </div>
+
+    <!-- VIEW 3: ATTENDANCE REPORTS -->
+    <div id="view-reports" class="view-section hidden">
+      <!-- Hero Banner -->
+      <section class="hero-banner">
+        <div class="hero-content">
+          <h2>Attendance Reports & Analytics</h2>
+          <p>Comprehensive attendance performance analytics, departmental breakdown metrics, and exportable student logs.</p>
+        </div>
+        <div class="stats-pills">
+          <div class="stat-card">
+            <div class="stat-icon emerald">
+              <i class="ri-percent-line"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="report-overall-rate">0%</span>
+              <span class="stat-label">Overall Attendance Rate</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon indigo">
+              <i class="ri-calendar-check-line"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="report-total-sessions">0</span>
+              <span class="stat-label">Tracked Sessions</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports Filter Toolbar & Export Actions -->
+      <div class="card reports-toolbar-card">
+        <div class="reports-toolbar-grid">
+          <div class="search-box-wrapper">
+            <i class="ri-search-line input-icon"></i>
+            <input type="text" id="report-search-input" class="form-control" placeholder="Search student name or ID...">
+          </div>
+          <div class="filter-group">
+            <select id="report-dept-select" class="form-control select-control">
+              <option value="ALL">All Departments</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Software Engineering">Software Engineering</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Information Technology">Information Technology</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <select id="report-level-select" class="form-control select-control">
+              <option value="ALL">All Academic Levels</option>
+              <option value="Year 1 (Freshman)">Year 1 (Freshman)</option>
+              <option value="Year 2 (Sophomore)">Year 2 (Sophomore)</option>
+              <option value="Year 3 (Junior)">Year 3 (Junior)</option>
+              <option value="Year 4 (Senior)">Year 4 (Senior)</option>
+            </select>
+          </div>
+          <div class="export-actions">
+            <button type="button" class="btn btn-primary" id="btn-export-csv">
+              <i class="ri-file-download-line"></i> Export CSV Report
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Department Performance Cards Grid -->
+      <div class="reports-dept-grid" id="reports-dept-container">
+        <!-- Dynamically rendered departmental performance cards -->
+      </div>
+
+      <!-- Detailed Student Attendance Log Table Card -->
+      <div class="card reports-table-card">
+        <div class="card-header">
+          <div class="card-title">
+            <i class="ri-user-line icon-gradient"></i>
+            <h3>Detailed Student Attendance Log</h3>
+          </div>
+          <span class="badge badge-info" id="report-student-count-badge">0 Students</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Department & Level</th>
+                <th>Classes Tracked</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Late</th>
+                <th>Excused</th>
+                <th>Attendance Rate</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="reports-table-body">
+              <!-- Dynamically rendered student report rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Pagination -->
+        <div class="dept-card-footer">
+          <div class="table-pagination-bar">
+            <button type="button" class="btn-page" id="btn-report-prev">
+              <i class="ri-arrow-left-s-line"></i> Prev
+            </button>
+            <span class="page-indicator" id="report-page-indicator">Page 1 of 1</span>
+            <button type="button" class="btn-page" id="btn-report-next">
+              Next <i class="ri-arrow-right-s-line"></i>
+            </button>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--text-tertiary);" id="report-showing-text">Showing 0 records</span>
+        </div>
       </div>
     </div>
 

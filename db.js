@@ -232,3 +232,103 @@ export async function getStats() {
     lastRegistered: students.length > 0 ? students[0].fullName : 'None'
   };
 }
+
+export async function getAttendanceReportSummary() {
+  const students = await readStudents();
+  const store = await readAttendance();
+  
+  const dates = Object.keys(store);
+  let totalPresent = 0;
+  let totalAbsent = 0;
+  let totalLate = 0;
+  let totalExcused = 0;
+
+  // Student stats map
+  const studentMap = {};
+  students.forEach(s => {
+    studentMap[s.id] = {
+      ...s,
+      totalClasses: 0,
+      presentCount: 0,
+      absentCount: 0,
+      lateCount: 0,
+      excusedCount: 0,
+      attendanceRate: 100
+    };
+  });
+
+  // Department stats map
+  const deptMap = {};
+
+  dates.forEach(date => {
+    const dayRecords = store[date] || [];
+    dayRecords.forEach(r => {
+      if (r.status === 'Present') totalPresent++;
+      else if (r.status === 'Absent') totalAbsent++;
+      else if (r.status === 'Late') totalLate++;
+      else if (r.status === 'Excused') totalExcused++;
+
+      if (studentMap[r.studentId]) {
+        const st = studentMap[r.studentId];
+        st.totalClasses++;
+        if (r.status === 'Present') st.presentCount++;
+        else if (r.status === 'Absent') st.absentCount++;
+        else if (r.status === 'Late') st.lateCount++;
+        else if (r.status === 'Excused') st.excusedCount++;
+      }
+
+      const dept = r.department || (studentMap[r.studentId] ? studentMap[r.studentId].department : 'General');
+      if (!deptMap[dept]) {
+        deptMap[dept] = { department: dept, totalClasses: 0, presentCount: 0, absentCount: 0, lateCount: 0, excusedCount: 0 };
+      }
+      deptMap[dept].totalClasses++;
+      if (r.status === 'Present') deptMap[dept].presentCount++;
+      else if (r.status === 'Absent') deptMap[dept].absentCount++;
+      else if (r.status === 'Late') deptMap[dept].lateCount++;
+      else if (r.status === 'Excused') deptMap[dept].excusedCount++;
+    });
+  });
+
+  // Calculate per-student rates
+  const studentReports = Object.values(studentMap).map(st => {
+    const total = st.totalClasses || 1;
+    const rate = Math.round(((st.presentCount + st.lateCount * 0.5 + st.excusedCount * 0.8) / total) * 100);
+    let statusLabel = 'Excellent';
+    if (rate < 75) statusLabel = 'Critical';
+    else if (rate < 85) statusLabel = 'At Risk';
+    else if (rate < 95) statusLabel = 'Good';
+
+    return {
+      ...st,
+      attendanceRate: rate,
+      statusLabel
+    };
+  });
+
+  // Calculate departmental rates
+  const departmentReports = Object.values(deptMap).map(d => {
+    const total = d.totalClasses || 1;
+    const rate = Math.round(((d.presentCount + d.lateCount * 0.5 + d.excusedCount * 0.8) / total) * 100);
+    return {
+      ...d,
+      attendanceRate: rate
+    };
+  });
+
+  const grandTotal = totalPresent + totalAbsent + totalLate + totalExcused;
+  const overallRate = grandTotal > 0 ? Math.round(((totalPresent + totalLate * 0.5 + totalExcused * 0.8) / grandTotal) * 100) : 100;
+
+  return {
+    overallRate,
+    totalSessions: dates.length,
+    totalRecords: grandTotal,
+    statusCounts: {
+      present: totalPresent,
+      absent: totalAbsent,
+      late: totalLate,
+      excused: totalExcused
+    },
+    departmentReports,
+    studentReports
+  };
+}

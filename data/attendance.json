@@ -1,42 +1,246 @@
 {
-  "2026-08-01": [
+  "2026-07-28": [
     {
       "studentId": "std_101",
       "department": "Computer Science",
-      "status": "Present",
-      "updatedAt": "2026-08-01T22:42:07.113Z"
-    },
-    {
-      "studentId": "std_105",
-      "department": "Computer Science",
-      "status": "Absent",
-      "updatedAt": "2026-08-01T22:42:07.113Z"
+      "status": "Present"
     },
     {
       "studentId": "std_106",
       "department": "Computer Science",
-      "status": "Late",
-      "updatedAt": "2026-08-01T22:42:07.113Z"
+      "status": "Present"
+    },
+    {
+      "studentId": "std_110",
+      "department": "Computer Science",
+      "status": "Absent"
+    },
+    {
+      "studentId": "std_111",
+      "department": "Computer Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_112",
+      "department": "Computer Science",
+      "status": "Late"
+    },
+    {
+      "studentId": "std_102",
+      "department": "Software Engineering",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_105",
+      "department": "Software Engineering",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_109",
+      "department": "Software Engineering",
+      "status": "Excused"
+    },
+    {
+      "studentId": "std_103",
+      "department": "Data Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_108",
+      "department": "Data Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_104",
+      "department": "Information Technology",
+      "status": "Present"
     },
     {
       "studentId": "std_107",
+      "department": "Information Technology",
+      "status": "Late"
+    }
+  ],
+  "2026-07-29": [
+    {
+      "studentId": "std_101",
       "department": "Computer Science",
-      "status": "Excused",
-      "updatedAt": "2026-08-01T22:42:07.113Z"
+      "status": "Present"
     },
     {
-      "studentId": "std_1785624345845_455",
-      "department": "Business Administration",
-      "status": "Absent",
-      "updatedAt": "2026-08-01T22:50:18.232Z"
+      "studentId": "std_106",
+      "department": "Computer Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_110",
+      "department": "Computer Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_111",
+      "department": "Computer Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_112",
+      "department": "Computer Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_102",
+      "department": "Software Engineering",
+      "status": "Absent"
+    },
+    {
+      "studentId": "std_105",
+      "department": "Software Engineering",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_109",
+      "department": "Software Engineering",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_103",
+      "department": "Data Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_108",
+      "department": "Data Science",
+      "status": "Late"
+    },
+    {
+      "studentId": "std_104",
+      "department": "Information Technology",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_107",
+      "department": "Information Technology",
+      "status": "Present"
+    }
+  ],
+  "2026-07-30": [
+    {
+      "studentId": "std_101",
+      "department": "Computer Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_106",
+      "department": "Computer Science",
+      "status": "Late"
+    },
+    {
+      "studentId": "std_110",
+      "department": "Computer Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_111",
+      "department": "Computer Science",
+      "status": "Excused"
+    },
+    {
+      "studentId": "std_102",
+      "department": "Software Engineering",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_105",
+      "department": "Software Engineering",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_103",
+      "department": "Data Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_104",
+      "department": "Information Technology",
+      "status": "Absent"
+    }
+  ],
+  "2026-07-31": [
+    {
+      "studentId": "std_101",
+      "department": "Computer Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_106",
+      "department": "Computer Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_102",
+      "department": "Software Engineering",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_103",
+      "department": "Data Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_104",
+      "department": "Information Technology",
+      "status": "Present"
+    }
+  ],
+  "2026-08-01": [
+    {
+      "studentId": "std_101",
+      "department": "Computer Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_106",
+      "department": "Computer Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_110",
+      "department": "Computer Science",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_102",
+      "department": "Software Engineering",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_105",
+      "department": "Software Engineering",
+      "status": "Present"
+    },
+    {
+      "studentId": "std_103",
+      "department": "Data Science",
+      "status": "Late"
+    },
+    {
+      "studentId": "std_104",
+      "department": "Information Technology",
+      "status": "Present"
     }
   ],
   "2026-08-03": [
     {
-      "studentId": "std_1785724842244_140",
+      "studentId": "std_1785727025316_773",
       "department": "Computer Science",
       "status": "Present",
-      "updatedAt": "2026-08-03T02:40:42.244Z"
+      "updatedAt": "2026-08-03T03:17:05.317Z"
+    },
+    {
+      "studentId": "std_1785727276533_812",
+      "department": "Computer Science",
+      "status": "Present",
+      "updatedAt": "2026-08-03T03:21:16.541Z"
     }
   ]
 }

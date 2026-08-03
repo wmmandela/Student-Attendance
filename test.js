@@ -42,11 +42,18 @@ async function runTests() {
   assert.strictEqual(foundRecord.status, 'Present', 'Attendance status should be Present');
   console.log('✅ Test 4 Passed: Fetched attendance record successfully.');
 
+  // Test 5: Generate Attendance Report Summary
+  const report = await db.getAttendanceReportSummary();
+  assert(report.overallRate >= 0, 'Report overallRate should be a valid percentage');
+  assert(Array.isArray(report.studentReports), 'Report studentReports should be an array');
+  assert(Array.isArray(report.departmentReports), 'Report departmentReports should be an array');
+  console.log(`✅ Test 5 Passed: Generated attendance report summary (${report.overallRate}% overall rate).`);
+
   // Clean up test student
   await db.deleteStudent(newStudent.id);
   console.log('✅ Cleanup Passed: Removed test student record.');
 
-  console.log('🎉 All 4 Automated Tests Passed Successfully!');
+  console.log('🎉 All 5 Automated Tests Passed Successfully!');
 }
 
 runTests().catch(err => {
