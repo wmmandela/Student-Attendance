@@ -30,5 +30,13 @@
       "status": "Absent",
       "updatedAt": "2026-08-01T22:50:18.232Z"
     }
+  ],
+  "2026-08-03": [
+    {
+      "studentId": "std_1785724842244_140",
+      "department": "Computer Science",
+      "status": "Present",
+      "updatedAt": "2026-08-03T02:40:42.244Z"
+    }
   ]
 }
