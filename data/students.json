@@ -9,8 +9,8 @@
     "gender": "Female",
     "phone": "+254 712 345 678",
     "dateOfBirth": "2004-05-14",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23DB2777%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EWK%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-24T02:40:42.241Z"
+    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EWK%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
+    "registeredAt": "2026-07-23T18:45:16.000Z"
   },
   {
     "id": "std_106",
@@ -22,8 +22,8 @@
     "gender": "Male",
     "phone": "+254 722 334 455",
     "dateOfBirth": "2004-08-22",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EOO%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-25T02:40:42.241Z"
+    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EOO%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
+    "registeredAt": "2026-07-24T18:45:16.000Z"
   },
   {
     "id": "std_110",
@@ -35,73 +35,8 @@
     "gender": "Male",
     "phone": "+254 766 778 899",
     "dateOfBirth": "2004-10-05",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EBW%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-26T02:40:42.241Z"
-  },
-  {
-    "id": "std_111",
-    "studentCode": "STU-2026-011",
-    "fullName": "Akinyi Nyong'o",
-    "email": "akinyi.nyongo@usiu.ac.ke",
-    "department": "Computer Science",
-    "grade": "Year 3 (Junior)",
-    "gender": "Female",
-    "phone": "+254 711 998 877",
-    "dateOfBirth": "2004-03-12",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EAN%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-27T02:40:42.241Z"
-  },
-  {
-    "id": "std_112",
-    "studentCode": "STU-2026-012",
-    "fullName": "Maina Kageni",
-    "email": "maina.kageni@usiu.ac.ke",
-    "department": "Computer Science",
-    "grade": "Year 3 (Junior)",
-    "gender": "Male",
-    "phone": "+254 722 887 766",
-    "dateOfBirth": "2004-07-29",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EMK%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-28T02:40:42.241Z"
-  },
-  {
-    "id": "std_113",
-    "studentCode": "STU-2026-013",
-    "fullName": "Chebet Rono",
-    "email": "chebet.rono@usiu.ac.ke",
-    "department": "Computer Science",
-    "grade": "Year 3 (Junior)",
-    "gender": "Female",
-    "phone": "+254 733 776 655",
-    "dateOfBirth": "2004-11-04",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3ECR%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-29T02:40:42.241Z"
-  },
-  {
-    "id": "std_114",
-    "studentCode": "STU-2026-014",
-    "fullName": "Juma Kapten",
-    "email": "juma.kapten@usiu.ac.ke",
-    "department": "Computer Science",
-    "grade": "Year 3 (Junior)",
-    "gender": "Male",
-    "phone": "+254 744 665 544",
-    "dateOfBirth": "2004-02-19",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EJK%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-30T02:40:42.241Z"
-  },
-  {
-    "id": "std_115",
-    "studentCode": "STU-2026-015",
-    "fullName": "Kendi Makena",
-    "email": "kendi.makena@usiu.ac.ke",
-    "department": "Computer Science",
-    "grade": "Year 3 (Junior)",
-    "gender": "Female",
-    "phone": "+254 755 554 433",
-    "dateOfBirth": "2004-09-30",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EKM%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-31T02:40:42.241Z"
+    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EBW%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
+    "registeredAt": "2026-07-25T18:45:16.000Z"
   },
   {
     "id": "std_102",
@@ -113,8 +48,8 @@
     "gender": "Male",
     "phone": "+254 722 987 654",
     "dateOfBirth": "2005-09-21",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EKK%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-24T02:40:42.241Z"
+    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EKK%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
+    "registeredAt": "2026-07-23T18:45:16.000Z"
   },
   {
     "id": "std_105",
@@ -126,73 +61,8 @@
     "gender": "Female",
     "phone": "+254 711 223 344",
     "dateOfBirth": "2005-01-10",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3ENS%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-25T02:40:42.241Z"
-  },
-  {
-    "id": "std_109",
-    "studentCode": "STU-2026-009",
-    "fullName": "Wambui Karanja",
-    "email": "wambui.karanja@usiu.ac.ke",
-    "department": "Software Engineering",
-    "grade": "Year 2 (Sophomore)",
-    "gender": "Female",
-    "phone": "+254 755 667 788",
-    "dateOfBirth": "2005-04-18",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EWK%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-26T02:40:42.241Z"
-  },
-  {
-    "id": "std_116",
-    "studentCode": "STU-2026-016",
-    "fullName": "Omondi Oluoch",
-    "email": "omondi.oluoch@usiu.ac.ke",
-    "department": "Software Engineering",
-    "grade": "Year 2 (Sophomore)",
-    "gender": "Male",
-    "phone": "+254 766 443 322",
-    "dateOfBirth": "2005-06-25",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EOO%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-27T02:40:42.241Z"
-  },
-  {
-    "id": "std_117",
-    "studentCode": "STU-2026-017",
-    "fullName": "Cherono Kiprop",
-    "email": "cherono.kiprop@usiu.ac.ke",
-    "department": "Software Engineering",
-    "grade": "Year 2 (Sophomore)",
-    "gender": "Female",
-    "phone": "+254 777 332 211",
-    "dateOfBirth": "2005-12-14",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3ECK%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-28T02:40:42.241Z"
-  },
-  {
-    "id": "std_118",
-    "studentCode": "STU-2026-018",
-    "fullName": "Mutua Musyoka",
-    "email": "mutua.musyoka@usiu.ac.ke",
-    "department": "Software Engineering",
-    "grade": "Year 2 (Sophomore)",
-    "gender": "Male",
-    "phone": "+254 788 221 100",
-    "dateOfBirth": "2005-08-08",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EMM%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-29T02:40:42.241Z"
-  },
-  {
-    "id": "std_119",
-    "studentCode": "STU-2026-019",
-    "fullName": "Njeri Mwangi",
-    "email": "njeri.mwangi@usiu.ac.ke",
-    "department": "Software Engineering",
-    "grade": "Year 2 (Sophomore)",
-    "gender": "Female",
-    "phone": "+254 799 110 099",
-    "dateOfBirth": "2005-02-03",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23DB2777%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3ENM%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-30T02:40:42.241Z"
+    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3ENS%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
+    "registeredAt": "2026-07-24T18:45:16.000Z"
   },
   {
     "id": "std_103",
@@ -204,73 +74,8 @@
     "gender": "Female",
     "phone": "+254 733 456 789",
     "dateOfBirth": "2003-11-08",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EAO%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-24T02:40:42.241Z"
-  },
-  {
-    "id": "std_108",
-    "studentCode": "STU-2026-008",
-    "fullName": "Muthoni Njeri",
-    "email": "muthoni.njeri@usiu.ac.ke",
-    "department": "Data Science",
-    "grade": "Year 4 (Senior)",
-    "gender": "Female",
-    "phone": "+254 744 556 677",
-    "dateOfBirth": "2003-12-01",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23DB2777%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EMN%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-25T02:40:42.241Z"
-  },
-  {
-    "id": "std_120",
-    "studentCode": "STU-2026-020",
-    "fullName": "Kimani Ichung'wah",
-    "email": "kimani.ichungwah@usiu.ac.ke",
-    "department": "Data Science",
-    "grade": "Year 4 (Senior)",
-    "gender": "Male",
-    "phone": "+254 712 900 800",
-    "dateOfBirth": "2003-05-17",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EKI%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-26T02:40:42.241Z"
-  },
-  {
-    "id": "std_121",
-    "studentCode": "STU-2026-021",
-    "fullName": "Kwamboka Nyaboke",
-    "email": "kwamboka.nyaboke@usiu.ac.ke",
-    "department": "Data Science",
-    "grade": "Year 4 (Senior)",
-    "gender": "Female",
-    "phone": "+254 723 800 700",
-    "dateOfBirth": "2003-09-23",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23D97706%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EKN%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-27T02:40:42.241Z"
-  },
-  {
-    "id": "std_122",
-    "studentCode": "STU-2026-022",
-    "fullName": "Kiprotich Bett",
-    "email": "kiprotich.bett@usiu.ac.ke",
-    "department": "Data Science",
-    "grade": "Year 4 (Senior)",
-    "gender": "Male",
-    "phone": "+254 734 700 600",
-    "dateOfBirth": "2003-01-19",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EKB%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-28T02:40:42.241Z"
-  },
-  {
-    "id": "std_123",
-    "studentCode": "STU-2026-023",
-    "fullName": "Atieno Owino",
-    "email": "atieno.owino@usiu.ac.ke",
-    "department": "Data Science",
-    "grade": "Year 4 (Senior)",
-    "gender": "Female",
-    "phone": "+254 745 600 500",
-    "dateOfBirth": "2003-07-11",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EAO%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-29T02:40:42.241Z"
+    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23059669%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EAO%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
+    "registeredAt": "2026-07-23T18:45:16.000Z"
   },
   {
     "id": "std_104",
@@ -282,72 +87,7 @@
     "gender": "Male",
     "phone": "+254 701 234 567",
     "dateOfBirth": "2006-03-17",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%230891B2%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EMN%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-24T02:40:42.241Z"
-  },
-  {
-    "id": "std_107",
-    "studentCode": "STU-2026-007",
-    "fullName": "Kibet Cheruiyot",
-    "email": "kibet.cheruiyot@usiu.ac.ke",
-    "department": "Information Technology",
-    "grade": "Year 1 (Freshman)",
-    "gender": "Male",
-    "phone": "+254 733 445 566",
-    "dateOfBirth": "2006-06-15",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EKC%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-25T02:40:42.241Z"
-  },
-  {
-    "id": "std_124",
-    "studentCode": "STU-2026-024",
-    "fullName": "Nafula Webala",
-    "email": "nafula.webala@usiu.ac.ke",
-    "department": "Information Technology",
-    "grade": "Year 1 (Freshman)",
-    "gender": "Female",
-    "phone": "+254 756 500 400",
-    "dateOfBirth": "2006-10-09",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%234F46E5%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3ENW%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-26T02:40:42.241Z"
-  },
-  {
-    "id": "std_125",
-    "studentCode": "STU-2026-025",
-    "fullName": "Gicheru Waweru",
-    "email": "gicheru.waweru@usiu.ac.ke",
-    "department": "Information Technology",
-    "grade": "Year 1 (Freshman)",
-    "gender": "Male",
-    "phone": "+254 767 400 300",
-    "dateOfBirth": "2006-04-02",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%232563EB%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EGW%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-27T02:40:42.241Z"
-  },
-  {
-    "id": "std_126",
-    "studentCode": "STU-2026-026",
-    "fullName": "Leshan Ole Ntimama",
-    "email": "leshan.ntimama@usiu.ac.ke",
-    "department": "Information Technology",
-    "grade": "Year 1 (Freshman)",
-    "gender": "Male",
-    "phone": "+254 778 300 200",
-    "dateOfBirth": "2006-08-28",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%237C3AED%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3ELN%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-28T02:40:42.241Z"
-  },
-  {
-    "id": "std_127",
-    "studentCode": "STU-2026-027",
-    "fullName": "Chepkirui Langat",
-    "email": "chepkirui.langat@usiu.ac.ke",
-    "department": "Information Technology",
-    "grade": "Year 1 (Freshman)",
-    "gender": "Female",
-    "phone": "+254 789 200 100",
-    "dateOfBirth": "2006-11-15",
-    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23DB2777%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3ECL%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
-    "registeredAt": "2026-07-29T02:40:42.241Z"
+    "avatar": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23DB2777%22%20%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Plus%20Jakarta%20Sans%2C%20Inter%2C%20sans-serif%22%20font-size%3D%2244%22%20font-weight%3D%22700%22%20letter-spacing%3D%221%22%3EMN%3C%2Ftext%3E%0A%20%20%3C%2Fsvg%3E",
+    "registeredAt": "2026-07-23T18:45:16.000Z"
   }
 ]

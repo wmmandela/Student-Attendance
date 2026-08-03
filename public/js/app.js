@@ -9,8 +9,11 @@ const PAGE_SIZE = 5;
 // DOM Elements
 const tabRegister = document.getElementById('tab-register');
 const tabAttendance = document.getElementById('tab-attendance');
+const tabSearch = document.getElementById('tab-search');
+
 const viewRegister = document.getElementById('view-register');
 const viewAttendance = document.getElementById('view-attendance');
+const viewSearch = document.getElementById('view-search');
 
 const form = document.getElementById('registration-form');
 const btnReset = document.getElementById('btn-reset-form');
@@ -19,6 +22,12 @@ const submitIcon = document.getElementById('submit-icon');
 const submitText = document.getElementById('submit-text');
 const studentsContainer = document.getElementById('students-container');
 const filterInput = document.getElementById('filter-search');
+
+const searchInput = document.getElementById('student-search-input');
+const searchDepartment = document.getElementById('search-department');
+const searchLevel = document.getElementById('search-level');
+const searchResults = document.getElementById('search-results');
+
 const studentCountBadge = document.getElementById('student-count-badge');
 const statTotalStudents = document.getElementById('stat-total-students');
 const statTotalDepts = document.getElementById('stat-total-depts');
@@ -40,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchStats();
   setupFormEventListeners();
   setupFilterEventListener();
+  setupSearchEventListeners();
 });
 
 // Setup Navigation Tabs
@@ -47,17 +57,35 @@ function setupNavigationTabs() {
   tabRegister.addEventListener('click', () => {
     tabRegister.classList.add('active');
     tabAttendance.classList.remove('active');
+    tabSearch.classList.remove('active');
+      
     viewRegister.classList.remove('hidden');
     viewAttendance.classList.add('hidden');
+    viewSearch.classList.add('hidden');
   });
 
-  tabAttendance.addEventListener('click', () => {
+    tabAttendance.addEventListener('click', () => {
     tabAttendance.classList.add('active');
     tabRegister.classList.remove('active');
+    tabSearch.classList.remove('active');
+        
     viewAttendance.classList.remove('hidden');
     viewRegister.classList.add('hidden');
+    tabSearch.classList.remove('active');
     loadAttendanceView();
-  });
+    });
+    
+    tabSearch.addEventListener('click', () => {
+    tabSearch.classList.add('active');
+    tabRegister.classList.remove('active');
+    tabAttendance.classList.remove('active');
+    viewSearch.classList.remove('hidden');
+    viewRegister.classList.add('hidden');
+    viewAttendance.classList.add('hidden');
+
+    loadSearchView();
+
+    });
 }
 
 // Setup Academic Level Filter Buttons
@@ -164,55 +192,75 @@ async function fetchStats() {
   }
 }
 
+function renderStudentCards(container, students) {
+    if (!students || students.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="ri-user-search-line"></i>
+                <p>No students found.</p>
+            </div>
+        `;
+
+        return;
+    }
+    container.innerHTML = "";
+    students.forEach(student => {
+        const formattedDate = new Date(student.registeredAt).toLocaleDateString(
+            "en-US",
+            {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+            }
+        );
+
+        const avatar =
+            student.avatar ||
+            generateInitialsAvatar(student.fullName);
+        const card = document.createElement("div");
+        card.className = "student-card-item";
+        card.dataset.id = student.id;
+        card.innerHTML = `
+            <div class="student-info-flex">
+                <img
+                    class="student-avatar-thumb"
+                    src="${avatar}"
+                    alt="${escapeHtml(student.fullName)}">
+                <div class="student-details">
+
+                    <h4>
+                        ${escapeHtml(student.fullName)}
+                        <span class="student-code">
+                            ${escapeHtml(student.studentCode)}
+                        </span>
+                    </h4>
+                    <div class="student-meta">
+                        <span class="student-tag">
+                            ${escapeHtml(student.department)}
+                        </span>
+                        <span class="student-tag">
+                            ${escapeHtml(student.grade)}
+                        </span>
+                        <span
+                            style="color:var(--text-tertiary);font-size:.72rem;">
+                            • Registered ${formattedDate}
+                        </span>
+                    </div>
+                    <div
+                        style="font-size:.76rem;color:var(--text-secondary);">
+                        <i class="ri-mail-line"></i>
+                        ${escapeHtml(student.email)}
+                    </div>
+                </div>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
 // Render Registered Students List Cards
 function renderStudentsList(students) {
-  if (!students || students.length === 0) {
-    studentsContainer.innerHTML = `
-      <div class="empty-state">
-        <i class="ri-user-search-line"></i>
-        <p>No registered students found.</p>
-        <small style="color: var(--text-tertiary);">Register a new student using the form on the left.</small>
-      </div>
-    `;
-    return;
-  }
+    renderStudentCards(studentsContainer, students);
 
-  studentsContainer.innerHTML = '';
-  students.forEach(student => {
-    const card = document.createElement('div');
-    card.className = 'student-card-item';
-    card.dataset.id = student.id;
-
-    const formattedDate = new Date(student.registeredAt).toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
-    });
-
-    const avatarUrl = student.avatar || generateInitialsAvatar(student.fullName);
-
-    card.innerHTML = `
-      <div class="student-info-flex">
-        <img class="student-avatar-thumb" src="${avatarUrl}" alt="${escapeHtml(student.fullName)}">
-        <div class="student-details">
-          <h4>${escapeHtml(student.fullName)} <span class="student-code">${escapeHtml(student.studentCode)}</span></h4>
-          <div class="student-meta">
-            <span class="student-tag">${escapeHtml(student.department)}</span>
-            <span class="student-tag">${escapeHtml(student.grade)}</span>
-            <span style="color: var(--text-tertiary); font-size: 0.72rem;">• Registered ${formattedDate}</span>
-          </div>
-          <div style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px;">
-            <i class="ri-mail-line" style="vertical-align: middle;"></i> ${escapeHtml(student.email)}
-            ${student.phone ? ` • <i class="ri-phone-line" style="vertical-align: middle;"></i> ${escapeHtml(student.phone)}` : ''}
-          </div>
-        </div>
-      </div>
-      <button type="button" class="btn-delete-student" title="Deregister Student" onclick="deleteStudentHandler('${student.id}', '${escapeJs(student.fullName)}')">
-        <i class="ri-delete-bin-line"></i>
-      </button>
-    `;
-    studentsContainer.appendChild(card);
-  });
 }
 
 // Client-side Search / Filter
@@ -230,13 +278,21 @@ function setupFilterEventListener() {
   });
 }
 
+function setupSearchEventListeners() {
+
+    if (!searchInput) return;
+    searchInput.addEventListener("input", performSearch);
+    searchDepartment.addEventListener("change", performSearch);
+    searchLevel.addEventListener("change", performSearch);
+
+}
+
 // Form Event Listeners & Validation
 function setupFormEventListeners() {
   fullNameInput.addEventListener('input', () => {
     updateAvatarPreview();
     clearFieldError('fullName');
   });
-
   const fields = ['studentCode', 'email', 'department', 'grade'];
   fields.forEach(fieldId => {
     const input = document.getElementById(fieldId);
@@ -356,7 +412,6 @@ function clearFieldError(fieldId) {
   if (input) input.classList.remove('is-invalid');
   if (errorEl) errorEl.textContent = '';
 }
-
 // Delete Student Handler
 window.deleteStudentHandler = async function(id, name) {
   if (!confirm(`Are you sure you want to deregister student "${name}"?`)) {
@@ -426,6 +481,15 @@ async function loadAttendanceView() {
   }
 }
 
+function loadSearchView() {
+    document.getElementById("search-results").innerHTML = `
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading students...</p>
+        </div>
+    `;
+    renderSearchResults(allStudents);
+}
 // Render class roster tables strictly separated by [Department] + [Academic Level]
 function renderDepartmentTables() {
   if (!allStudents || allStudents.length === 0) {
@@ -686,28 +750,106 @@ function updateStudentCount(count) {
   studentCountBadge.textContent = `${count} ${count === 1 ? 'Student' : 'Students'}`;
 }
 
-function showToast(message, type = 'success') {
-  const container = document.getElementById('toast-container');
-  const toast = document.createElement('div');
-  toast.className = `toast ${type}`;
+function performSearch() {
 
-  const iconClass = type === 'success' ? 'ri-checkbox-circle-fill' : type === 'error' ? 'ri-error-warning-fill' : 'ri-information-fill';
+    let results = [...allStudents];
+    const keyword = searchInput.value.toLowerCase().trim();
+    const department = searchDepartment.value;
+    const level = searchLevel.value;
 
-  toast.innerHTML = `
-    <i class="${iconClass}"></i>
-    <span>${escapeHtml(message)}</span>
-  `;
+    if (keyword) {
+        results = results.filter(student =>
+            student.fullName.toLowerCase().includes(keyword) ||
+            student.studentCode.toLowerCase().includes(keyword) ||
+            student.email.toLowerCase().includes(keyword)
+        );
+    }
+    if (department) {
 
-  container.appendChild(toast);
-
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateX(100%)';
-    toast.style.transition = 'all 0.3s ease-out';
-    setTimeout(() => toast.remove(), 300);
-  }, 4000);
+        results = results.filter(student =>
+            student.department === department
+        );
+    }
+    if (level) {
+        results = results.filter(student =>
+            student.grade === level
+        );
+    }
+    renderSearchResults(results);
 }
 
+function renderSearchResults(students) {
+    // No students found
+    if (students.length === 0) {
+        searchResults.innerHTML = `
+            <div class="empty-state">
+                <i class="ri-user-search-line"></i>
+                <h3>No students found</h3>
+                <p>Try a different name, student ID, department or academic level.</p>
+            </div>
+        `;
+        return;
+    }
+    // Build student cards
+    searchResults.innerHTML = students.map(student => {
+
+        const avatar = student.avatar || generateInitialsAvatar(student.fullName);
+
+        const registeredDate = new Date(student.registeredAt).toLocaleDateString(
+            "en-US",
+            {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+            }
+        );
+        return `
+            <div class="student-card-item">
+                <div class="student-info-flex">
+                    <img
+                        class="student-avatar-thumb"
+                        src="${avatar}"
+                        alt="${escapeHtml(student.fullName)}">
+
+                    <div class="student-details">
+
+                        <h4>
+                            ${escapeHtml(student.fullName)}
+                            <span class="student-code">
+                                ${escapeHtml(student.studentCode)}
+                            </span>
+                        </h4>
+                        <div class="student-meta">
+                            <span class="student-tag">
+                                ${escapeHtml(student.department)}
+                            </span>
+                            <span class="student-tag">
+                                ${escapeHtml(student.grade)}
+                            </span>
+                            <span style="color: var(--text-tertiary); font-size:0.75rem;">
+                                Registered ${registeredDate}
+                            </span>
+                        </div>
+                        <div style="margin-top:6px; color:var(--text-secondary);">
+                            <i class="ri-mail-line"></i>
+                            ${escapeHtml(student.email)}
+                        </div>
+                        ${
+                            student.phone
+                            ? `
+                            <div style="margin-top:4px; color:var(--text-secondary);">
+                                <i class="ri-phone-line"></i>
+                                ${escapeHtml(student.phone)}
+                            </div>
+                            `
+                            : ""
+                        }
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
 function escapeHtml(str) {
   if (!str) return '';
   return str.replace(/[&<>"']/g, match => {
