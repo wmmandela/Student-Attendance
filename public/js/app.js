@@ -71,7 +71,7 @@ function setupNavigationTabs() {
         
     viewAttendance.classList.remove('hidden');
     viewRegister.classList.add('hidden');
-    tabSearch.classList.remove('active');
+    viewSearch.classList.add('hidden');
     loadAttendanceView();
     });
     
@@ -285,37 +285,6 @@ function setupSearchEventListeners() {
     searchDepartment.addEventListener("change", performSearch);
     searchLevel.addEventListener("change", performSearch);
 
-}
-
-function performSearch() {
-    // Read values from the search controls
-    const keyword = searchInput.value.toLowerCase().trim();
-    const department = searchDepartment.value;
-    const level = searchLevel.value;
-    // Filter students
-    const filtered = allStudents.filter(student => {
-        const matchesKeyword =
-            student.fullName.toLowerCase().includes(keyword) ||
-            student.studentCode.toLowerCase().includes(keyword) ||
-            student.email.toLowerCase().includes(keyword) ||
-            student.department.toLowerCase().includes(keyword);
-        const matchesDepartment =
-            department === "" ||
-            student.department === department;
-        const matchesLevel =
-            level === "" ||
-            student.grade === level;
-        return (
-            matchesKeyword &&
-            matchesDepartment &&
-            matchesLevel
-        );
-    });
-    // Update result count
-    document.getElementById("search-count").textContent =
-        `${filtered.length} student${filtered.length !== 1 ? "s" : ""} found`;
-    // Display matching students
-    renderSearchResults(filtered);
 }
 
 // Form Event Listeners & Validation
@@ -782,157 +751,83 @@ function updateStudentCount(count) {
 }
 
 function performSearch() {
+  const searchInput = document.getElementById("student-search-input");
+  const searchDepartment = document.getElementById("search-department");
+  const searchLevel = document.getElementById("search-level");
+  const searchCount = document.getElementById("search-count");
 
-    let results = [...allStudents];
-    const keyword = searchInput.value.toLowerCase().trim();
-    const department = searchDepartment.value;
-    const level = searchLevel.value;
+  if (!searchInput || !searchDepartment || !searchLevel) return;
 
-    if (keyword) {
-        results = results.filter(student =>
-            student.fullName.toLowerCase().includes(keyword) ||
-            student.studentCode.toLowerCase().includes(keyword) ||
-            student.email.toLowerCase().includes(keyword)
-        );
-    }
-    if (department) {
+  let results = [...allStudents];
+  const keyword = searchInput.value.toLowerCase().trim();
+  const department = searchDepartment.value;
+  const level = searchLevel.value;
 
-        results = results.filter(student =>
-            student.department === department
-        );
-    }
-    if (level) {
-        results = results.filter(student =>
-            student.grade === level
-        );
-    }
-    renderSearchResults(results);
+  if (keyword) {
+    results = results.filter(student =>
+      student.fullName.toLowerCase().includes(keyword) ||
+      student.studentCode.toLowerCase().includes(keyword) ||
+      student.email.toLowerCase().includes(keyword)
+    );
+  }
+  if (department) {
+    results = results.filter(student => student.department === department);
+  }
+  if (level) {
+    results = results.filter(student => student.grade === level);
+  }
+
+  if (searchCount) {
+    searchCount.textContent = `${results.length} student${results.length !== 1 ? "s" : ""} found`;
+  }
+  renderSearchResults(results);
 }
 
 function renderSearchResults(students) {
-    // No students found
-    if (students.length === 0) {
-        searchResults.innerHTML = `
-            <div class="empty-state">
-                <i class="ri-user-search-line"></i>
-                <h3>No students found</h3>
-                <p>Try a different name, student ID, department or academic level.</p>
-            </div>
-        `;
-        return;
-    }
-    // Build student cards
-    searchResults.innerHTML = students.map(student => {
+  const searchResults = document.getElementById("search-results");
+  if (!searchResults) return;
 
-        const avatar = student.avatar || generateInitialsAvatar(student.fullName);
+  if (!students || students.length === 0) {
+    searchResults.innerHTML = `
+      <div class="empty-state">
+        <i class="ri-user-search-line"></i>
+        <h3>No students found</h3>
+        <p>Try a different name, student ID, department or academic level.</p>
+      </div>
+    `;
+    return;
+  }
 
-        const registeredDate = new Date(student.registeredAt).toLocaleDateString(
-            "en-US",
-            {
-                month: "short",
-                day: "numeric",
-                year: "numeric"
-            }
-        );
-        return `
-            <div class="student-card-item">
-                <div class="student-info-flex">
-                    <img
-                        class="student-avatar-thumb"
-                        src="${avatar}"
-                        alt="${escapeHtml(student.fullName)}">
-
-                    <div class="student-details">
-
-                        <h4>
-                            ${escapeHtml(student.fullName)}
-                            <span class="student-code">
-                                ${escapeHtml(student.studentCode)}
-                            </span>
-                        </h4>
-                        <div class="student-meta">
-                            <span class="student-tag">
-                                ${escapeHtml(student.department)}
-                            </span>
-                            <span class="student-tag">
-                                ${escapeHtml(student.grade)}
-                            </span>
-                            <span style="color: var(--text-tertiary); font-size:0.75rem;">
-                                Registered ${registeredDate}
-                            </span>
-                        </div>
-                        <div style="margin-top:6px; color:var(--text-secondary);">
-                            <i class="ri-mail-line"></i>
-                            ${escapeHtml(student.email)}
-                        </div>
-                        ${
-                            student.phone
-                            ? `
-                            <div style="margin-top:4px; color:var(--text-secondary);">
-                                <i class="ri-phone-line"></i>
-                                ${escapeHtml(student.phone)}
-                            </div>
-                            `
-                            : ""
-                        }
-                    </div>
-                </div>
-            </div>
-        `;
-    }).join("");
-}
-/*
-function renderSearchResults(students) {
-
-    const container = document.getElementById("search-results");
-
-    // No students found
-    if (!students || students.length === 0) {
-
-        container.innerHTML = `
-            <div class="empty-state">
-                <i class="ri-user-search-line"></i>
-                <p>No students found.</p>
-            </div>
-        `;
-        return;
-    }
-    container.innerHTML = "";
-    students.forEach(student => {
-        const avatar =
-            student.avatar ||
-            generateInitialsAvatar(student.fullName);
-        const card = document.createElement("div");
-        card.className = "student-card-item";
-        card.innerHTML = `
-            <div class="student-info-flex">
-                <img
-                    class="student-avatar-thumb"
-                    src="${avatar}"
-                    alt="${escapeHtml(student.fullName)}">
-                <div class="student-details">
-                    <h4>
-                        ${escapeHtml(student.fullName)}
-                    </h4>
-                    <div class="student-meta">
-                        <span class="student-tag">
-                            ${escapeHtml(student.department)}
-                        </span>
-                        <span class="student-tag">
-                            ${escapeHtml(student.grade)}
-                        </span>
-                    </div>
-                    <div style="font-size:.8rem;">
-                        ${escapeHtml(student.studentCode)}
-                        •
-                        ${escapeHtml(student.email)}
-                    </div>
-                </div>
-            </div>
-        `;
-        container.appendChild(card);
+  searchResults.innerHTML = students.map(student => {
+    const avatar = student.avatar || generateInitialsAvatar(student.fullName);
+    const registeredDate = new Date(student.registeredAt).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric"
     });
-}*/
+
+    return `
+      <div class="student-card-item">
+        <div class="student-info-flex">
+          <img class="student-avatar-thumb" src="${avatar}" alt="${escapeHtml(student.fullName)}">
+          <div class="student-details">
+            <h4>${escapeHtml(student.fullName)} <span class="student-code">${escapeHtml(student.studentCode)}</span></h4>
+            <div class="student-meta">
+              <span class="student-tag">${escapeHtml(student.department)}</span>
+              <span class="student-tag">${escapeHtml(student.grade)}</span>
+              <span style="color: var(--text-tertiary); font-size:0.75rem;">Registered ${registeredDate}</span>
+            </div>
+            <div style="margin-top:6px; color:var(--text-secondary); font-size:0.8rem;">
+              <i class="ri-mail-line"></i> ${escapeHtml(student.email)}
+              ${student.phone ? ` • <i class="ri-phone-line"></i> ${escapeHtml(student.phone)}` : ""}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
 function showToast(message, type = 'success') {
   const container = document.getElementById('toast-container');
   const toast = document.createElement('div');
@@ -954,17 +849,7 @@ function showToast(message, type = 'success') {
     setTimeout(() => toast.remove(), 300);
   }, 4000);
 }
-function renderSearchResults(students) {
-    const container = document.getElementById("search-results");
-    container.innerHTML = `
-        <div class="empty-state">
-            <i class="ri-search-line"></i>
-            <h3>${students.length} students found</h3>
-            <p>The Search Students module is ready.</p>
-        </div>
-    `;
 
-}
 function escapeHtml(str) {
   if (!str) return '';
   return str.replace(/[&<>"']/g, match => {
